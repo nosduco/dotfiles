@@ -21,22 +21,16 @@
   # scanning
   hardware.sane = {
     enable = true;
-    extraBackends = [
-      pkgs.sane-airscan
-      (pkgs.writeTextFile {
-        name = "airscan.conf";
-        destination = "/etc/sane.d/airscan.conf";
-        text = ''
-          [devices]
-          "HP DeskJet 2700" = http://HP28C5C89717BD.local:8080/eSCL
-
-          [options]
-          discovery = disable
-        '';
-      })
-    ];
+    extraBackends = [ pkgs.sane-airscan ];
     disabledDefaultBackends = [ "escl" ];
   };
+  environment.etc."sane.d/airscan.conf".text = ''
+    [devices]
+    "HP DeskJet 2700" = http://HP28C5C89717BD.local:8080/eSCL
+
+    [options]
+    discovery = disable
+  '';
 
   # discovery
   services.avahi = {
