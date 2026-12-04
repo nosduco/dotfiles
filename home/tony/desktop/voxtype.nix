@@ -25,6 +25,7 @@ in
     package = voxtype;
     environment.PATH = "/run/wrappers/bin:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin";
     settings.hotkey.enabled = false;
+    settings.audio.pause_media = true;
     settings.output = {
       paste_keys = "shift+insert";
       notification.on_transcription = false;
