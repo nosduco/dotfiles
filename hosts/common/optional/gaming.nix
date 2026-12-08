@@ -14,7 +14,7 @@
 
   # mods
   environment.systemPackages = [
-    (pkgs.r2modman.override { electron = pkgs.electron_44; })
+    pkgs.r2modman
     pkgs.wowup-cf
   ];
 
