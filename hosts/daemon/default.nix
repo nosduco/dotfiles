@@ -34,7 +34,7 @@
     enable = true;
     setSocketVariable = true;
   };
-  systemd.user.services.docker-prune = {
+  systemd.user.services.docker-cleanup = {
     description = "Prune unused docker images and build cache";
     after = [ "docker.service" ];
     environment.DOCKER_HOST = "unix://%t/docker.sock";
