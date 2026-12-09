@@ -1,4 +1,4 @@
-{ osConfig, ... }:
+{ osConfig, lib, ... }:
 {
   # ssh
   programs.ssh = {
@@ -6,7 +6,13 @@
     enableDefaultConfig = false;
     includes = [ osConfig.sops.secrets.ssh-hosts.path ];
     settings = {
-      "*".AddKeysToAgent = "yes";
+      "*" = {
+        AddKeysToAgent = "yes";
+        # daemon has no agent and its hybrid key has a passphrase: an unattended push would block on the prompt.
+        IdentityFile =
+          lib.optional (osConfig.networking.hostName != "daemon") "~/.ssh/id_mldsa44_ed25519"
+          ++ [ "~/.ssh/id_ecdsa_p384" ];
+      };
       "pve pve.tux" = {
         HostName = "pve.tux.nosnet";
         User = "root";

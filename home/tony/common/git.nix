@@ -29,7 +29,7 @@ in
     };
     signing = {
       format = "ssh";
-      key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+      key = "${config.home.homeDirectory}/.ssh/id_ecdsa_p384.pub";
       signByDefault = true;
       allowedSigners = builtins.readFile ../../../keys/allowed_signers;
     };
