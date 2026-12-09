@@ -60,5 +60,6 @@ in
   home.packages = [
     pkgs.nvtopPackages.nvidia
     pkgs.oversteer
+    pkgs.vial
   ];
 }
