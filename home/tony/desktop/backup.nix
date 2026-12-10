@@ -122,6 +122,7 @@ in
       ".config"
       ".gnupg"
       ".ssh"
+      "desktop"
       "documents"
       "music"
       "notes"
