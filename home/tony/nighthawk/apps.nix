@@ -6,6 +6,12 @@
 }:
 let
   ollama = osConfig.services.ollama;
+  vial = pkgs.symlinkJoin {
+    inherit (pkgs.vial) pname version meta;
+    paths = [ pkgs.vial ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = "wrapProgram $out/bin/Vial --set QT_SCALE_FACTOR 2";
+  };
 in
 {
   # obsidian
@@ -60,6 +66,6 @@ in
   home.packages = [
     pkgs.nvtopPackages.nvidia
     pkgs.oversteer
-    pkgs.vial
+    vial
   ];
 }
