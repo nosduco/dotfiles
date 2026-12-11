@@ -28,6 +28,9 @@
     config.services.prometheus.exporters.node.port
   ];
 
+  # NetworkManager-wait-online timed out on the 2026-11-23 and 2026-12-10 host reboots; WARN logs showed nothing.
+  networking.networkmanager.logLevel = "INFO";
+
   # docker
   virtualisation.docker.enable = lib.mkForce false;
   virtualisation.docker.rootless = {
