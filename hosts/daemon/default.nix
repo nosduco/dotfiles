@@ -28,7 +28,9 @@
     config.services.prometheus.exporters.node.port
   ];
 
-  # NetworkManager-wait-online timed out on the 2026-11-23 and 2026-12-10 host reboots; WARN logs showed nothing.
+  # Agents fill /tmp; wiping it at boot kept the btrfs disk busy long enough to time out
+  # NetworkManager-wait-online on host reboots. The daily 10-day age cleanup still bounds it.
+  boot.tmp.cleanOnBoot = lib.mkForce false;
   networking.networkmanager.logLevel = "INFO";
 
   # docker
