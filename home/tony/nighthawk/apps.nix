@@ -64,7 +64,7 @@ in
 
   # apps
   home.packages = [
-    pkgs.nvtopPackages.nvidia
+    pkgs.nvtop
     pkgs.oversteer
     vial
   ];

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   # nvtop
-  home.packages = [ pkgs.nvtopPackages.amd ];
+  home.packages = [ pkgs.nvtop ];
 
   # voxtype
   services.voxtype.settings.whisper.model = "${pkgs.fetchurl {
