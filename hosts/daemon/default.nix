@@ -28,8 +28,6 @@
     config.services.prometheus.exporters.node.port
   ];
 
-  # Agents fill /tmp; wiping it at boot kept the btrfs disk busy long enough to time out
-  # NetworkManager-wait-online on host reboots. The daily 10-day age cleanup still bounds it.
   boot.tmp.cleanOnBoot = lib.mkForce false;
   networking.networkmanager.logLevel = "INFO";
 

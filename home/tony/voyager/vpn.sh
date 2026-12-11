@@ -1,7 +1,4 @@
-# VPN (tailscale exit node) toggle for waybar. The NetworkManager
-# dispatcher in hosts/voyager/network.nix picks the exit node on every
-# connect and pauses it behind captive portals; this shows the result
-# and lets it be flipped by hand. HOME_UUID is the nosnet profile UUID.
+# vpn (tailscale exit node) toggle for waybar
 
 REFRESH=(--user kill --kill-whom=main -s SIGRTMIN+11 waybar)
 

@@ -1,7 +1,4 @@
-# Caffeine toggle for waybar. Takes a systemd inhibitor lock covering
-# idle, sleep, and lid-switch handling, so with caffeine on the laptop
-# runs clamshell (lid closed, no suspend). logind always honors
-# handle-lid-switch locks, so no logind.conf changes are needed.
+# caffeine toggle for waybar
 
 TAG="waybar-caffeine"
 

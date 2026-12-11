@@ -15,9 +15,7 @@ in
       "$HOME/.config/AWSVPNClient/Preferences"
   '';
 
-  # aws: dev, stage, prod and shared through IAM Identity Center (no keys on disk); only the payer profile
-  # (edge-payer) still has a static key, in the aws-credentials secret. Log in with `awslogin` (device code:
-  # approve the printed URL and code on any device, so it works on a headless host)
+  # aws
   programs.fish.shellAliases.awslogin = "aws sso login --sso-session edge --use-device-code";
 
   # credentials

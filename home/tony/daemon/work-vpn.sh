@@ -1,7 +1,4 @@
-# AWS Client VPN on headless daemon. The CLI opens the SAML login with
-# xdg-open, so a stand-in xdg-open saves the URL and this prints it instead.
-# The login redirects to 127.0.0.1:35001, which the laptops forward here with
-# `ssh daemon-work-vpn` (home/tony/desktop/work.nix); that alias runs `up`.
+# aws client vpn on headless daemon
 
 PROFILE=edge-internal
 SOCKET=/run/awsvpnclient/com.aws.vpn-client.daemon.sock
@@ -41,8 +38,7 @@ up() {
     exit 1
   fi
 
-  # A login left waiting by an earlier run blocks a new one. A freshly started
-  # daemon answers "Profile is not connected", so only clear known in-flight states
+  # clear a login left in flight by an earlier run
   case "$(state)" in
     WaitingForIdentity | Connecting | Reconnecting | Warning)
       aws-vpn-client disconnect --profile-name "$PROFILE" >/dev/null 2>&1 || true
