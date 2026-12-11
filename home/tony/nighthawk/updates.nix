@@ -31,7 +31,7 @@ let
 
       last=$(git log -1 --format=%ct --grep='^chore(flake): update inputs' main -- flake.lock)
       age=$(( ($(date +%s) - ''${last:-0}) / 86400 ))
-      if [ "$age" -ge 7 ] && [ "$(git rev-parse -q --verify origin/flake-update^)" = "$(git rev-parse origin/main)" ]; then
+      if [ "$age" -ge 3 ] && [ "$(git rev-parse -q --verify origin/flake-update^)" = "$(git rev-parse origin/main)" ]; then
         inputs=$(jq -r --argjson new "$(git show origin/flake-update:flake.lock)" '
           def mods: .nodes as $n | $n[.root].inputs | with_entries(select(.value | type == "string") | .value = $n[.value].locked.lastModified);
           mods as $old | [$new | mods | to_entries[] | select($old[.key] and .value > $old[.key]) | .key] | join(", ")
