@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796990335,
-        "narHash": "sha256-tjyUarhoqf3R9RWkn1qBr+0UPVF/WYZ6TjyhGrjBsmY=",
+        "lastModified": 1797017554,
+        "narHash": "sha256-1fyz+8MHUE7OffjuTW2CIc0GFCW588/XwCz0pWL0T6s=",
         "owner": "patrickjaja",
         "repo": "claude-desktop-extra",
-        "rev": "24e47a2ed0b750af613b52c669970b705b68f8ca",
+        "rev": "8c471e67a27af4ef5425a3312d37a8479e3d1635",
         "type": "github"
       },
       "original": {
@@ -231,11 +231,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796830873,
-        "narHash": "sha256-fonU3Wf/C0FskaMFWG8Q8gPTANEzv6ULoIVxlEQkLKg=",
+        "lastModified": 1797010493,
+        "narHash": "sha256-ksdN067di8A+iNAeo9kk+qK6xcIVGfNq0x3HMjarAP8=",
         "owner": "amaanq",
         "repo": "helium-flake",
-        "rev": "1cab9b68441242e32a29826f747f5e79c9b6bdf8",
+        "rev": "1f35bf550d7416f6ce593dfc116f4728b11ab971",
         "type": "github"
       },
       "original": {
@@ -251,11 +251,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797038586,
+        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
         "type": "github"
       },
       "original": {
@@ -334,11 +334,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796984793,
-        "narHash": "sha256-E2VlaEL9LTvA7feQCOjVE0AE1tbGklxZ5N3n6i4C5kg=",
+        "lastModified": 1797042987,
+        "narHash": "sha256-2PGN6HNUPOCaE2ym3IUgYKUoY5/f1bn/m1CwEFYlMt4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23fe1d4c4f3e72f16fd08051926625651d7bbb83",
+        "rev": "b2a4d55080bc0195a7b9e5ccd23522740b20300f",
         "type": "github"
       },
       "original": {
