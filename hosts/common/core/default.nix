@@ -21,6 +21,29 @@
   nixpkgs.hostPlatform = "x86_64-linux";
   nixpkgs.config.allowUnfree = true;
 
+  # claude-code pin
+  nixpkgs.overlays = [
+    (_: prev: {
+      claude-code =
+        let
+          version = "2.1.354";
+        in
+        lib.throwIf (lib.versionAtLeast prev.claude-code.version version)
+          "nixpkgs has claude-code ${prev.claude-code.version}: drop the claude-code ${version} overlay"
+          (
+            prev.claude-code.override {
+              manifest = {
+                inherit version;
+                platforms.linux-x64 = {
+                  binary = "claude.zst";
+                  checksum = "0c55b4b22dc71e21a9083c3850a413c9659d820ef7fd56dd3faaacd463317b3b";
+                };
+              };
+            }
+          );
+    })
+  ];
+
   # nix
   nix.optimise = {
     automatic = true;
