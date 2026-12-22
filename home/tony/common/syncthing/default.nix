@@ -10,6 +10,7 @@ let
       id = "avn4n-hgs9p";
       label = "Claude";
       dir = ".claude";
+      fsWatcherDelayS = 600;
     };
     edge-cli = {
       id = "edge-cli";
@@ -58,6 +59,7 @@ in
       folders = lib.mapAttrs (_: f: {
         inherit (f) id label;
         path = "${config.home.homeDirectory}/${f.dir}";
+        fsWatcherDelayS = f.fsWatcherDelayS or 10;
         devices = [ "tux-hub" ];
         versioning = {
           type = "trashcan";
