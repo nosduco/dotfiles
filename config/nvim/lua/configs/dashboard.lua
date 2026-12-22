@@ -24,7 +24,6 @@ M.opts = {
         action = function()
           local datetime = os.date "%Y-%m-%d-%I-%M%p"
           vim.api.nvim_command(":Obsidian new " .. datetime)
-          -- vim.api.nvim_command ":Obsidian new"
         end,
         key = "n",
       },
@@ -97,7 +96,7 @@ M.opts = {
 }
 
 M.generate_header = function()
-  local header2 = {
+  local header = {
     "",
     " ████████╗ ██████╗ ███╗   ██╗██╗   ██╗██████╗ ██╗   ██╗    ██████╗ ██████╗ ",
     " ╚══██╔══╝██╔═══██╗████╗  ██║╚██╗ ██╔╝██╔══██╗██║   ██║   ██╔════╝██╔═══██╗ ",
@@ -108,20 +107,9 @@ M.generate_header = function()
     "",
   }
 
-  -- local header = {
-  --   "",
-  --   " ██╗  ██╗███████╗██╗     ██╗      ██████╗        ████████╗ ██████╗ ███╗   ██╗██╗   ██╗ ",
-  --   " ██║  ██║██╔════╝██║     ██║     ██╔═══██╗       ╚══██╔══╝██╔═══██╗████╗  ██║╚██╗ ██╔╝ ",
-  --   " ███████║█████╗  ██║     ██║     ██║   ██║          ██║   ██║   ██║██╔██╗ ██║ ╚████╔╝  ",
-  --   " ██╔══██║██╔══╝  ██║     ██║     ██║   ██║          ██║   ██║   ██║██║╚██╗██║  ╚██╔╝   ",
-  --   " ██║  ██║███████╗███████╗███████╗╚██████╔╝▄█╗       ██║   ╚██████╔╝██║ ╚████║   ██║    ",
-  --   " ╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝ ╚═════╝ ╚═╝       ╚═╝    ╚═════╝ ╚═╝  ╚═══╝   ╚═╝    ",
-  --   "",
-  -- }
-
-  table.insert(header2, os.date "%A, %B %e, %Y")
-  table.insert(header2, "")
-  return header2
+  table.insert(header, os.date "%A, %B %e, %Y")
+  table.insert(header, "")
+  return header
 end
 
 return M

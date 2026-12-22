@@ -10,10 +10,6 @@ hl.monitor({ output = m.top, mode = "highrr", position = "0x-1440", scale = 1 })
 require("osd").monitor = m.main
 
 -- workspaces
-hl.workspace_rule({ workspace = "1", monitor = m.main, persistent = true, default = true })
-hl.workspace_rule({ workspace = "2", monitor = m.main, persistent = true })
-hl.workspace_rule({ workspace = "3", monitor = m.main, persistent = true })
-hl.workspace_rule({ workspace = "4", monitor = m.main, persistent = true })
 hl.workspace_rule({ workspace = "name:right-monitor", monitor = m.right, persistent = true, default = true, layout = "scrolling", layout_opts = { direction = "down" } })
 hl.workspace_rule({ workspace = "name:top-monitor", monitor = m.top, persistent = true, default = true })
 
@@ -22,7 +18,6 @@ hl.window_rule({ match = { class = "^(vesktop)$" }, workspace = "right-monitor s
 hl.window_rule({ match = { class = "^(com.anthropic.Claude)$" }, workspace = "right-monitor silent" })
 hl.window_rule({ match = { class = "^(slack)$" }, workspace = "right-monitor silent" })
 hl.window_rule({ match = { class = "^(chrome-meet.google.com__-Default)$" }, float = true, pin = true, size = { "monitor_w-20", "monitor_h*0.33" }, move = { 10, 10 }, monitor = m.right })
-hl.window_rule({ match = { title = "^(Spotify)" }, workspace = "top-monitor silent" })
 hl.window_rule({ match = { class = "^(spotify)$" }, workspace = "top-monitor silent" })
 hl.window_rule({ match = { class = "^(io.github.alainm23.planify|org.gnome.Calendar)$" }, workspace = "top-monitor silent" })
 

@@ -2,7 +2,7 @@ local o = vim.opt
 local g = vim.g
 local autocmd = vim.api.nvim_create_autocmd
 
--- Core options (previously from NvChad)
+-- Core options
 o.laststatus = 3
 o.showmode = false
 o.splitkeep = "screen"
@@ -68,7 +68,7 @@ autocmd("TermClose", {
   end,
 })
 
--- Set statusline to 0
+-- Hide the command line
 vim.o.cmdheight = 0
 
 -- Enable relative line numbers
@@ -79,21 +79,12 @@ vim.cmd "set iskeyword-=_"
 
 -- Fix Terraform filetyping
 vim.cmd [[silent! autocmd! filetypedetect BufRead,BufNewFile *.tf]]
-vim.cmd [[autocmd BufRead,BufNewFile *.hcl set filetype=hcl]]
 vim.cmd [[autocmd BufRead,BufNewFile .terraformrc,terraform.rc set filetype=hcl]]
-vim.cmd [[autocmd BufRead,BufNewFile *.tf,*.tfvars set filetype=terraform]]
+vim.cmd [[autocmd BufRead,BufNewFile *.tf set filetype=terraform]]
 vim.cmd [[autocmd BufRead,BufNewFile *.tfstate,*.tfstate.backup set filetype=json]]
 
 -- Conceal setting for Obsidian
 vim.opt.conceallevel = 1
-
-
--- Add HTTP filetype
-vim.filetype.add {
-  extension = {
-    ["http"] = "http",
-  },
-}
 
 -- Keep cursor centered
 vim.opt.scrolloff = 999

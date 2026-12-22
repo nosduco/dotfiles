@@ -7,6 +7,10 @@ in
   host.monitors = import ./monitors.nix;
   wayland.windowManager.hyprland.extraLuaFiles = {
     host = ./host.lua;
+    session = {
+      content = ./session.lua;
+      autoLoad = false;
+    };
   };
 
   # night light

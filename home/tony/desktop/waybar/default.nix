@@ -46,16 +46,10 @@ in
 {
   # waybar
   _module.args = { inherit flatIcon icon; };
-  catppuccin.waybar.mode = "createLink";
   programs.waybar = {
     enable = true;
     systemd.enable = true;
-    style = ''
-      @import "catppuccin.css";
-      @define-color accent @${config.catppuccin.accent};
-
-      ${builtins.readFile ./style.css}
-    '';
+    style = builtins.readFile ./style.css;
     settings.main =
       lib.recursiveUpdate
         (import ./settings.nix {

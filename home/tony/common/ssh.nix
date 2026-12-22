@@ -1,4 +1,4 @@
-{ osConfig, lib, ... }:
+{ osConfig, ... }:
 {
   # ssh
   programs.ssh = {
@@ -8,14 +8,14 @@
     settings = {
       "*" = {
         AddKeysToAgent = "yes";
-        IdentityFile =
-          lib.optional (osConfig.networking.hostName != "daemon") "~/.ssh/id_mldsa44_ed25519"
-          ++ [ "~/.ssh/id_ecdsa_p384" ];
+        IdentityFile = [
+          "~/.ssh/id_mldsa44_ed25519"
+          "~/.ssh/id_ecdsa_p384"
+        ];
       };
       "pve pve.tux" = {
         HostName = "pve.tux.nosnet";
         User = "root";
-        ForwardAgent = "yes";
       };
       "gameserver gameserver.tux" = {
         HostName = "gameserver.tux.nosnet";

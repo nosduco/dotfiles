@@ -11,8 +11,6 @@
       "custom/caffeine"
       "custom/nightlight"
       "custom/weather"
-      "battery#mouse"
-      "battery#mousecharging"
       "pulseaudio"
       "privacy"
       "bluetooth"

@@ -6,6 +6,7 @@
 }:
 {
   # neovim
+  catppuccin.nvim.enable = false;
   programs.neovim = {
     enable = true;
     defaultEditor = true;
@@ -20,12 +21,9 @@
       yaml-language-server
       tailwindcss-language-server
       graphql-language-service-cli
-      docker-compose-language-service
       dockerfile-language-server
-      helm-ls
       typescript_5
       # format
-      eslint_d
       markdownlint-cli
       nixfmt
       prettier
@@ -37,7 +35,6 @@
       codespell
       deadnix
       hadolint
-      lua51Packages.luacheck
       sqlfluff
       statix
       tfsec

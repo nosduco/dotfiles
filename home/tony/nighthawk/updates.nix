@@ -63,7 +63,7 @@ let
         echo "flake.lock has uncommitted changes: commit it or git checkout HEAD -- flake.lock" >&2
         exit 1
       fi
-      git pull --quiet --ff-only --prune
+      git pull --quiet --ff-only --prune --verify-signatures
       if [ "$(git rev-parse -q --verify origin/flake-update^)" != "$(git rev-parse HEAD)" ]; then
         echo "No prebuilt update for this commit"
         exit 0

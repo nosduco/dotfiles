@@ -42,7 +42,7 @@ dap.configurations.typescript = {
     type = "pwa-node",
     request = "launch",
     name = "Debug tests",
-    trace = true, -- include debugger info
+    trace = true,
     runtimeExecutable = "node",
     runtimeArgs = {
       "./node_modules/jest/bin/jest.js",
@@ -57,7 +57,7 @@ dap.configurations.typescript = {
     type = "pwa-node",
     request = "launch",
     name = "Debug test file",
-    trace = true, -- include debugger info
+    trace = true,
     runtimeExecutable = "node",
     runtimeArgs = {
       "./node_modules/jest/bin/jest.js",
@@ -79,5 +79,3 @@ dap.configurations.typescript = {
     console = "integratedTerminal",
   },
 }
-
--- NestJS (Typescript) Debugging

@@ -185,7 +185,6 @@ return {
         opts = { history = true, updateevents = "TextChanged,TextChangedI" },
         config = function(_, opts)
           require("luasnip").config.set_config(opts)
-          -- Snippet loaders (previously from nvchad.configs.luasnip)
           require("luasnip.loaders.from_vscode").lazy_load()
           require("luasnip.loaders.from_snipmate").load()
           require("luasnip.loaders.from_lua").load()
@@ -289,6 +288,14 @@ return {
   {
     "mfussenegger/nvim-dap",
     ft = { "javascript", "typescript" },
+    dependencies = {
+      {
+        "theHamsta/nvim-dap-virtual-text",
+        config = function()
+          require("nvim-dap-virtual-text").setup()
+        end,
+      },
+    },
     config = function()
       require "configs.dap"
     end,
@@ -298,13 +305,6 @@ return {
     dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
     config = function()
       require("dapui").setup()
-    end,
-  },
-  {
-    "theHamsta/nvim-dap-virtual-text",
-    lazy = false,
-    config = function()
-      require("nvim-dap-virtual-text").setup()
     end,
   },
 
@@ -349,7 +349,7 @@ return {
   -- Auto-tagging
   {
     "windwp/nvim-ts-autotag",
-    ft = { "html", "javascript", "jsx", "markdown", "tsx", "typescript", "xml", "typescriptreact" },
+    ft = { "html", "javascript", "javascriptreact", "markdown", "typescript", "typescriptreact", "xml" },
     config = function()
       require("nvim-ts-autotag").setup()
     end,

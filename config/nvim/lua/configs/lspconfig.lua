@@ -1,21 +1,23 @@
--- LSP on_attach keymaps
-local on_attach = function(_, bufnr)
-  local map = function(mode, lhs, rhs, desc)
-    vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
-  end
-  map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
-  map("n", "gd", vim.lsp.buf.definition, "Go to definition")
-  map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
-  map("n", "<leader>D", vim.lsp.buf.type_definition, "Go to type definition")
-  map("n", "<leader>ra", vim.lsp.buf.rename, "Rename symbol")
-  map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
-  map("n", "gr", vim.lsp.buf.references, "Show references")
-  map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, "Add workspace folder")
-  map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
-  map("n", "<leader>wl", function()
-    print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-  end, "List workspace folders")
-end
+-- LSP keymaps
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local map = function(mode, lhs, rhs, desc)
+      vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, desc = desc })
+    end
+    map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
+    map("n", "gd", vim.lsp.buf.definition, "Go to definition")
+    map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
+    map("n", "<leader>D", vim.lsp.buf.type_definition, "Go to type definition")
+    map("n", "<leader>ra", vim.lsp.buf.rename, "Rename symbol")
+    map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
+    map("n", "gr", vim.lsp.buf.references, "Show references")
+    map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, "Add workspace folder")
+    map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
+    map("n", "<leader>wl", function()
+      print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+    end, "List workspace folders")
+  end,
+})
 
 -- LSP capabilities (for blink.cmp completion)
 local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -44,7 +46,6 @@ vim.diagnostic.config {
 
 -- Default server config
 vim.lsp.config("*", {
-  on_attach = on_attach,
   capabilities = capabilities,
 })
 
@@ -53,10 +54,8 @@ local servers = {
   "html",
   "cssls",
   "graphql",
-  "docker_compose_language_service",
   "dockerls",
   "tailwindcss",
-  "helm_ls",
   "eslint",
 }
 
@@ -83,14 +82,10 @@ vim.lsp.enable("lua_ls")
 
 -- TypeScript (uses typescript-tools plugin)
 require("typescript-tools").setup {
-  on_attach = on_attach,
   capabilities = capabilities,
 }
 
 -- OpenTofu
-vim.lsp.config("tofu_ls", {
-  filetypes = { "tf", "terraform", "terraform-vars" },
-})
 vim.lsp.enable("tofu_ls")
 
 -- Nix
@@ -143,8 +138,6 @@ vim.lsp.enable("yamlls")
 vim.lsp.config("pyright", {
   settings = {
     python = {
-      enable = true,
-      diskCachePath = "/tmp/",
       analysis = {
         autoImportCompletions = true,
         autoSearchPaths = true,

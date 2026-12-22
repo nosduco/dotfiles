@@ -4,12 +4,6 @@ local m = require("monitors")
 local laptop = { output = m.main, mode = "highrr", position = "0x0", scale = 1 }
 hl.monitor(laptop)
 
--- workspaces
-hl.workspace_rule({ workspace = "1", monitor = m.main, persistent = true, default = true })
-hl.workspace_rule({ workspace = "2", monitor = m.main, persistent = true })
-hl.workspace_rule({ workspace = "3", monitor = m.main, persistent = true })
-hl.workspace_rule({ workspace = "4", monitor = m.main, persistent = true })
-
 -- brightness
 local osd = require("osd").run
 hl.bind("XF86MonBrightnessUp", osd("--brightness raise"), { repeating = true, locked = true, description = "Brightness up" })

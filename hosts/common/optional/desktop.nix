@@ -82,6 +82,9 @@ in
   # ledger
   hardware.ledger.enable = true;
 
+  # firmware
+  services.fwupd.enable = true;
+
   # bluetooth
   hardware.bluetooth.enable = true;
 

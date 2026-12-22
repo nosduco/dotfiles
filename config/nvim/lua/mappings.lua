@@ -1,6 +1,6 @@
 local map = vim.keymap.set
 
--- Insert mode navigation (from NvChad)
+-- Insert mode navigation
 map("i", "<C-b>", "<ESC>^i", { desc = "Move to beginning of line" })
 map("i", "<C-e>", "<End>", { desc = "Move to end of line" })
 map("i", "<C-h>", "<Left>", { desc = "Move left" })

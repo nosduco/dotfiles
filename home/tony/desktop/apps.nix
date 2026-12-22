@@ -250,6 +250,7 @@ in
     inputs.helium.packages.${system}.helium-widevine
   ]
   ++ (with pkgs; [
+    bluetui
     gnome-calendar
     gnome-disk-utility
     ledger-live-desktop
@@ -257,6 +258,7 @@ in
     loupe
     mixxx
     multiviewer-for-f1
+    nvtop
     photocraft
     planify
     prusa-slicer

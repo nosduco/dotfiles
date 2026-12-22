@@ -19,6 +19,12 @@ in
     videos = "${home}/videos";
   };
 
+  # terminal
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "com.mitchellh.ghostty.desktop" ];
+  };
+
   # default apps
   xdg.mimeApps = {
     enable = true;
@@ -32,13 +38,13 @@ in
           "x-scheme-handler/https"
           "x-scheme-handler/mailto"
         ];
-        nvim = [
+        "org.neovim.nvim" = [
           "text/plain"
           "text/markdown"
           "text/x-python"
           "application/json"
           "application/toml"
-          "application/x-yaml"
+          "application/yaml"
           "application/x-shellscript"
         ];
         "org.gnome.Loupe" = [

@@ -6,6 +6,7 @@ config/streamcontroller/*
 !config/streamcontroller/settings/
 !config/streamcontroller/settings/*
 config/streamcontroller/settings/settings.json
+config/streamcontroller/settings/plugins/
 !config/streamcontroller/pages/
 !config/streamcontroller/pages/*
 config/streamcontroller/pages/backups/*

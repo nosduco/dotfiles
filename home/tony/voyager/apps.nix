@@ -1,8 +1,5 @@
 { pkgs, ... }:
 {
-  # nvtop
-  home.packages = [ pkgs.nvtop ];
-
   # voxtype
   services.voxtype.settings.whisper.model = "${pkgs.fetchurl {
     url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin";

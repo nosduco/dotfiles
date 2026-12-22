@@ -5,7 +5,6 @@ if not present then
 end
 
 local node = { "prettier" }
--- local node = { "eslint_d", "prettier" }
 
 conform.setup {
   formatters_by_ft = {

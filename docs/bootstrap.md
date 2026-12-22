@@ -24,6 +24,8 @@ nix run .#install -- <host> <ip>
 
 It asks for the installer root password, the host name to confirm the wipe, and, for LUKS hosts, the disk passphrase twice (hosts with `encrypt = false` in `disko.nix` skip it). It commits and pushes the generated `hardware-configuration.nix` before installing, so comin (voyager, daemon) deploys the same commit on first boot. It ends by rebooting the target into firmware setup (Secure Boot hosts) or a normal reboot.
 
+On first boot, run `passwd` as tony: the initial password is `test`.
+
 ## 3. Target: Secure Boot
 
 Hosts importing `hosts/common/optional/secureboot.nix`. Keys are generated on the machine and never leave it.

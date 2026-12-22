@@ -78,10 +78,6 @@ in
         content = ./osd.lua;
         autoLoad = false;
       };
-      session = {
-        content = ./session.lua;
-        autoLoad = false;
-      };
     };
   };
 
@@ -185,6 +181,7 @@ in
     record
     keybinds
     pkgs.grimblast
+    pkgs.hyprpicker
   ];
 
   # hyprlock

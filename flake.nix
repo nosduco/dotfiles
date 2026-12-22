@@ -11,6 +11,7 @@
 
     # catppuccin
     catppuccin.url = "github:catppuccin/nix";
+    catppuccin.inputs.nixpkgs.follows = "nixpkgs";
 
     # yazi flavors
     yazi-flavors.url = "github:yazi-rs/flavors";

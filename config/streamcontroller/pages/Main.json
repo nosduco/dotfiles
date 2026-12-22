@@ -268,7 +268,7 @@
                         {
                             "id": "com_core447_OSPlugin::RunCommand",
                             "settings": {
-                                "command": "dunstctl set-paused toggle"
+                                "command": "dunstctl set-paused toggle; systemctl --user kill --kill-whom=main -s SIGRTMIN+12 waybar"
                             }
                         }
                     ],

@@ -24,7 +24,6 @@ M.opts = {
   },
   log = {
     enabled = false,
-    -- enabled = true,
     types = {
       all = true,
     },

@@ -33,55 +33,10 @@
       };
       mode = "month";
       mode-mon-col = 3;
-      on-click-right = "mode";
       on-scroll = 1;
     };
     on-click = "xdg-open https://calendar.google.com";
     tooltip-format = "<tt><small>{calendar}</small></tt>";
-  };
-  "battery#mouse" = {
-    bat = "hidpp_battery_0";
-    format = "${icon "󰍽"}{capacity}%";
-    format-alt = "{time} {icon}";
-    format-charging = "";
-    format-full = "";
-    format-good = "";
-    format-icons = [
-      ""
-      ""
-      ""
-      ""
-      ""
-    ];
-    format-plugged = "";
-    states = {
-      critical = 15;
-      full = 100;
-      good = 95;
-      warning = 30;
-    };
-  };
-  "battery#mousecharging" = {
-    bat = "hidpp_battery_1";
-    format = "";
-    format-alt = "{time} {icon}";
-    format-charging = " {capacity}%";
-    format-full = "";
-    format-good = "";
-    format-icons = [
-      ""
-      ""
-      ""
-      ""
-      ""
-    ];
-    format-plugged = " {capacity}%";
-    states = {
-      critical = 15;
-      full = 100;
-      good = 95;
-      warning = 30;
-    };
   };
   "custom/caffeine" = {
     exec = "waybar-caffeine status";
@@ -120,8 +75,9 @@
     signal = 10;
   };
   "custom/dunst" = {
-    on-click = "dunstctl set-paused toggle";
-    restart-interval = 1;
+    interval = 5;
+    on-click = "dunstctl set-paused toggle; systemctl --user kill --kill-whom=main -s SIGRTMIN+12 waybar";
+    signal = 12;
   };
   "custom/expand-icon" = {
     format = icon "󰅁";
@@ -166,7 +122,7 @@
   modules-center = [ "wlr/taskbar" ];
   modules-left = [ "hyprland/workspaces" ];
   network = {
-    format-disconnected = "Disconnected ⚠";
+    format-disconnected = "Disconnected";
     format-ethernet = flatIcon "󰈀";
     format-wifi = flatIcon "󰖩";
     tooltip-format = "{gwaddr} via {ifname}";

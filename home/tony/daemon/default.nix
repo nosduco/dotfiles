@@ -1,6 +1,7 @@
 {
   config,
   osConfig,
+  lib,
   pkgs,
   ...
 }:
@@ -24,6 +25,9 @@ in
 
   # tide
   tide.contextColor = "green";
+
+  # ssh
+  programs.ssh.settings."*".IdentityFile = lib.mkForce [ "~/.ssh/id_ecdsa_p384" ];
 
   # herdr server
   systemd.user.services.herdr.Install.WantedBy = [ "default.target" ];

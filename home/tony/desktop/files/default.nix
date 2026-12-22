@@ -9,10 +9,7 @@ let
 in
 {
   # nautilus
-  home.packages = with pkgs; [
-    nautilus
-    hyprpicker
-  ];
+  home.packages = [ pkgs.nautilus ];
   programs.fish.shellAliases.fsi = "nautilus . &";
   gtk.gtk3.bookmarks = [
     "file://${config.home.homeDirectory}/projects projects"

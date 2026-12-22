@@ -58,9 +58,6 @@ hl.config({
   dwindle = {
     preserve_split = true,
   },
-  master = {
-    new_status = "master",
-  },
   scrolling = {
     focus_fit_method = 0,
   },

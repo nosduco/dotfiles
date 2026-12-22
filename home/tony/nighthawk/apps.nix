@@ -64,7 +64,6 @@ in
 
   # apps
   home.packages = [
-    pkgs.nvtop
     pkgs.oversteer
     vial
   ];
