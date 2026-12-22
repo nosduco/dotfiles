@@ -11,6 +11,7 @@
   # comin
   services.comin = {
     enable = true;
+    package = inputs.comin.packages.${pkgs.stdenv.hostPlatform.system}.comin;
     remotes = [
       {
         name = "origin";
