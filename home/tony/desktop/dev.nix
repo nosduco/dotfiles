@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   pkgs,
   lib,
   ...
@@ -16,6 +17,10 @@ in
     enable = true;
     clipboardType = "regular";
   };
+
+  # ssh
+  programs.ssh.settings."nighthawk voyager".ProxyCommand =
+    "${lib.getExe osConfig.services.tailscale.package} nc %h %p";
 
   # herdr server
   systemd.user.services.herdr = {
