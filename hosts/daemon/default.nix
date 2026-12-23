@@ -123,6 +123,39 @@
     RandomizedDelaySec = "5min";
   };
 
+  # off-site backup
+  sops.secrets.kopia-offsite-env = { };
+  systemd.services.work-backup-offsite = {
+    startAt = "05:30";
+    after = [ "work-backup.service" ];
+    unitConfig.RequiresMountsFor = "/backup";
+    path = [ pkgs.kopia ];
+    environment = {
+      KOPIA_CONFIG_PATH = "/var/lib/kopia/repository.config";
+      KOPIA_CACHE_DIRECTORY = "/var/cache/kopia";
+      KOPIA_CHECK_FOR_UPDATES = "false";
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      EnvironmentFile = config.sops.secrets.kopia-offsite-env.path;
+      StateDirectory = "kopia";
+      CacheDirectory = "kopia";
+      TimeoutStartSec = "3h";
+      Nice = 19;
+      IOSchedulingClass = "idle";
+    };
+    script = ''
+      repo=(--bucket=tuxcloud-daemon-backup --endpoint=s3.us-west-000.backblazeb2.com)
+      if ! kopia repository status >/dev/null 2>&1 && ! kopia repository connect s3 "''${repo[@]}"; then
+        kopia repository create s3 "''${repo[@]}" --retention-mode=GOVERNANCE --retention-period=720h
+        kopia maintenance set --extend-object-locks=true
+        kopia policy set --global --compression=zstd-fastest --keep-latest=5 --keep-hourly=0 --keep-daily=30 --keep-weekly=8 --keep-monthly=12 --keep-annual=0
+      fi
+      kopia snapshot create /backup/tony
+    '';
+  };
+  systemd.timers.work-backup-offsite.timerConfig.Persistent = true;
+
   # qemu
   services.qemuGuest.enable = true;
 
