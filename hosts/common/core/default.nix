@@ -117,4 +117,8 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKg4b4qSd+oh1pUDCaAqsXGDs8/Fd1ByWUfRKR78jhh7";
   programs.ssh.knownHosts."daemon.tux.nosnet".publicKey =
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINXnQa509tVkn53Td0F3IeFfgoJJVHWC0vUpzk9YgbLK";
+  programs.ssh.knownHosts.nighthawk.publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMPlW673eENCU0CxjJJAHpw4vJ8dse22M71b1nv+dCfI";
+  programs.ssh.knownHosts.voyager.publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC4gbH1su/azuHj0qjz2T7ErdxdPeB7rNdBrqqvCD31b";
 }

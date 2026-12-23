@@ -6,7 +6,22 @@
   ...
 }:
 let
-  herdr = lib.getExe config.programs.herdr.package;
+  machines =
+    map
+      (name: {
+        id = builtins.hashString "md5" name;
+        label = name;
+        target = name;
+        session = "default";
+        enabled = true;
+      })
+      (
+        lib.remove osConfig.networking.hostName [
+          "daemon"
+          "nighthawk"
+          "voyager"
+        ]
+      );
 in
 {
   # android
@@ -30,8 +45,17 @@ in
 
   # herdr machines
   home.activation.herdrMachines = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if ! ${herdr} machine list --json | ${lib.getExe pkgs.jq} -e 'any(.label == "daemon")' >/dev/null; then
-      run timeout 10 ${herdr} machine add daemon.tux.nosnet --label daemon </dev/null || true
+    endpoints=${config.xdg.stateHome}/herdr/client/endpoints.json
+    run mkdir -p "$(dirname "$endpoints")"
+    [ -s "$endpoints" ] || run echo '{"version":1,"ssh":[]}' > "$endpoints"
+    if ${lib.getExe pkgs.jq} --argjson want ${lib.escapeShellArg (builtins.toJSON machines)} '
+      if .version != 1 then error("unknown version") else . end
+      | [.ssh[].label] as $have
+      | .ssh += [$want[] | select(.label | IN($have[]) | not)]
+    ' "$endpoints" > "$endpoints.new"; then
+      run mv "$endpoints.new" "$endpoints"
+    else
+      warnEcho "herdr machines not registered"
     fi
   '';
 }

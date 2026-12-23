@@ -1,4 +1,4 @@
-# usage: tp <tmux pane> | tp files <agent> <session>
+# usage: tp <tmux pane> [machine] | tp files <agent> <session>
 
 say() {
   tmux display-message -d 4000 "tp: $*"
@@ -8,7 +8,7 @@ say() {
 on() {
   local host=$1
   shift
-  if [ "$host" = local ]; then "$@"; else ssh -n "$target" "$@"; fi
+  if [ "$host" = local ]; then "$@"; else ssh -n -o ConnectTimeout=5 "$target" "$@"; fi
 }
 
 name() {
@@ -87,19 +87,26 @@ move)
   ;;
 esac
 
-pane=${1:-}
+pane=${1:-} machine=${2:-}
 host=$(tmux show -pqv -t "$pane" @ag_host)
 term=$(tmux show -pqv -t "$pane" @ag_term)
 [ -n "$term" ] || say "no agent started by ag in this pane"
-IFS=$'\t' read -r machine target < <(herdr machine list --json | jq -r '[.[] | select(.enabled)] | select(length == 1) | .[0] | [.label, .target] | @tsv') ||
-  say "needs exactly one enabled herdr machine"
 if [ "$host" = "$HOSTNAME" ]; then
   src=local dst=remote
-elif [ "$host" = "$machine" ]; then
-  src=remote dst=local
+  mapfile -t machines < <(herdr machine list --json | jq -r '.[] | select(.enabled) | .label')
+  [ "${#machines[@]}" != 1 ] || machine=${machines[0]}
+  if [ -z "$machine" ]; then
+    menu=()
+    for m in "${machines[@]}"; do menu+=("$m" "${m:0:1}" "run-shell -b \"'$0' '$pane' '$m'\""); done
+    [ "${#menu[@]}" -gt 0 ] || say "no enabled herdr machine"
+    tmux display-menu -t "$pane" -x C -y C -T " teleport to " "${menu[@]}"
+    exit 0
+  fi
 else
-  say "unknown host $host"
+  src=remote dst=local machine=$host
 fi
+target=$(herdr machine list --json | jq -r --arg m "$machine" '.[] | select(.enabled and .label == $m) | .target')
+[ -n "$target" ] || say "unknown host $machine"
 
 here=$(on "$src" herdr agent list) || say "herdr on $(name "$src") is unreachable"
 there=$(on "$dst" herdr agent list) || say "herdr on $(name "$dst") is unreachable"

@@ -70,12 +70,12 @@ count() {
 case ${1:-} in
 "")
   sel=$(
-    {
+    fzf --delimiter='\t' --with-nth=5 --no-sort --prompt='agent> ' < <(
       agents "$HOSTNAME" herdr
       herdr machine list --json | jq -r '.[] | select(.enabled) | .label' | while read -r m; do
-        agents "$m" herdr --machine "$m"
+        agents "$m" herdr --machine "$m" &
       done
-    } | fzf --delimiter='\t' --with-nth=5 --no-sort --prompt='agent> '
+    )
   ) || exit 0
   IFS=$'\t' read -r machine term agent dir _ <<<"$sel"
   attach "$machine" "$term" "$agent" "$dir"
