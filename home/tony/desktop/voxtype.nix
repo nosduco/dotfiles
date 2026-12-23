@@ -1,6 +1,7 @@
 {
   colors,
   config,
+  osConfig,
   pkgs,
   ...
 }:
@@ -17,6 +18,18 @@ let
       wrapGApp $out/bin/voxtype-osd-gtk4
     '';
   });
+  voice-todo = pkgs.writeShellApplication {
+    name = "voice-todo";
+    runtimeInputs = with pkgs; [
+      coreutils
+      curl
+      jq
+      libnotify
+      voxtype
+    ];
+    runtimeEnv.PASSWORD_FILE = osConfig.sops.secrets.voice-password.path;
+    text = builtins.readFile ./voice-todo.sh;
+  };
 in
 {
   # voxtype
@@ -25,7 +38,10 @@ in
     package = voxtype;
     environment.PATH = "/run/wrappers/bin:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin";
     settings.hotkey.enabled = false;
-    settings.audio.pause_media = true;
+    settings.audio = {
+      max_duration_secs = 300;
+      pause_media = true;
+    };
     settings.output = {
       paste_keys = "shift+insert";
       notification.on_transcription = false;
@@ -37,6 +53,9 @@ in
       top_margin = 0.0;
     };
   };
+
+  # voice to-do
+  home.packages = [ voice-todo ];
 
   # osd
   xdg.configFile."omarchy/current/theme/colors.toml".source =

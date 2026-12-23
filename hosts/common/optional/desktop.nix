@@ -160,6 +160,9 @@ in
   # ntfy
   sops.secrets.ntfy-token.owner = "tony";
 
+  # voice to-do
+  sops.secrets.voice-password.owner = "tony";
+
   # obsidian livesync
   sops.secrets = {
     livesync-user = { };

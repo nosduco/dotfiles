@@ -63,15 +63,19 @@ hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("record replay"), { description =
 hl.bind(mod .. " + CTRL + R", hl.dsp.exec_cmd("record save"), { description = "Save last 60s replay" })
 
 -- dictation
-local dictating = false
+local stop
+local function dictate(keys, start_cmd, stop_cmd, description)
+  hl.bind(keys, function()
+    stop = stop_cmd
+    hl.exec_cmd(start_cmd)
+  end, { description = description })
+end
+dictate(mod .. " + V", "voxtype record start", "voxtype record stop", "Dictate (hold)")
+dictate(mod .. " + SHIFT + V", 'voxtype record start --file="$XDG_RUNTIME_DIR/voice-todo"', "voice-todo", "Voice to-do (hold)")
 hl.bind(mod .. " + V", function()
-  dictating = true
-  hl.exec_cmd("voxtype record start")
-end, { description = "Dictate (hold)" })
-hl.bind(mod .. " + V", function()
-  if dictating then
-    dictating = false
-    hl.exec_cmd("voxtype record stop")
+  if stop then
+    hl.exec_cmd(stop)
+    stop = nil
   end
 end, { release = true, ignore_mods = true, transparent = true, non_consuming = true })
 hl.define_submap("voxtype_suppress", function()
