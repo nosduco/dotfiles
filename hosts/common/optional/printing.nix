@@ -4,6 +4,7 @@
   services.printing = {
     enable = true;
     drivers = [ pkgs.hplip ];
+    browsed.enable = false;
   };
   programs.system-config-printer.enable = true;
   hardware.printers = {
