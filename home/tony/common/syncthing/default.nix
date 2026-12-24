@@ -10,7 +10,7 @@ let
       id = "avn4n-hgs9p";
       label = "Claude";
       dir = ".claude";
-      fsWatcherDelayS = 600;
+      fsWatcherDelayS = 3600;
     };
     edge-cli = {
       id = "edge-cli";
