@@ -7,7 +7,6 @@
       nebula-sans
       noto-fonts-color-emoji
       jetbrains-mono
-      nerd-fonts.jetbrains-mono
       nerd-fonts.symbols-only
       material-design-icons
     ];
