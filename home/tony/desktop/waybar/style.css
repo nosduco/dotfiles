@@ -27,6 +27,10 @@ window {
   padding: 0 5px;
 }
 
+#workspaces button.urgent label {
+  color: @red;
+}
+
 #clock,
 #pulseaudio,
 #battery,
