@@ -81,19 +81,8 @@ map("n", "<leader>x", "<cmd>bdelete<CR>", { desc = "Close buffer" })
 -- Tabs
 map("n", "<leader>tn", "<cmd> tabnew <CR>", { desc = "Open new tab" })
 for i = 1, 6 do
-  local desc = "Go to tab #" .. i
-  map("n", "<leader>t" .. i, i .. "gt", { desc = desc })
-  map("n", "<C-a>" .. i, i .. "gt", { desc = desc })
-  map("t", "<C-a>" .. i, "<C-\\><C-N>" .. i .. "gt", { desc = desc })
+  map("n", "<leader>t" .. i, i .. "gt", { desc = "Go to tab #" .. i })
 end
-
--- Multiplexer Navigation (Terminal splits)
-map("n", "<C-a>i", "<cmd> vsplit | terminal <CR>", { desc = "Create terminal vertical split" })
-map("n", "<C-a>s", "<cmd> split | terminal <CR>", { desc = "Create terminal horizontal split" })
-map("n", "<C-a>c", "<cmd> tabnew | terminal <CR>", { desc = "Create new terminal tab" })
-map("t", "<C-a>i", "<C-\\><C-N><cmd> vsplit | terminal<CR>", { desc = "Create terminal vertical split" })
-map("t", "<C-a>s", "<C-\\><C-N><cmd> split | terminal<CR>", { desc = "Create terminal horizontal split" })
-map("t", "<C-a>c", "<C-\\><C-N><cmd> tabnew | terminal<CR>", { desc = "Create new terminal tab" })
 
 -- Comments (native gcc/gc, remapped to C-/)
 map("n", "<C-_>", "gcc", { remap = true, desc = "Toggle comment under current line" })
