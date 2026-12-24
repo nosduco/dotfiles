@@ -73,6 +73,9 @@ in
   # files
   services.gvfs.enable = true;
 
+  # speech
+  services.speechd.enable = false;
+
   # recording
   programs.gpu-screen-recorder.enable = true;
 
@@ -123,8 +126,8 @@ in
     settings.default_session.command = "${lib.getExe' pkgs.tuigreet "tuigreet"} --time --remember --cmd 'uwsm start -e -D Hyprland hyprland.desktop'";
   };
 
-  # tmp
-  boot.tmp.cleanOnBoot = true;
+  # boot menu
+  boot.loader.timeout = 1;
 
   # btrfs
   systemd.services."btrfs-scrub@".unitConfig.OnFailure = [ "btrfs-scrub-failed.service" ];
