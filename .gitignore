@@ -1,6 +1,5 @@
 .env
 .codex
-config/nvim/lazy-lock.json
 
 config/streamcontroller/*
 !config/streamcontroller/settings/
