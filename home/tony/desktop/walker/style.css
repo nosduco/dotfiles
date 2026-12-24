@@ -97,17 +97,6 @@ child:selected .item-box {
   border-radius: 10px;
 }
 
-/* Hide dynamic keybind hints: walker forces visibility, so we collapse via CSS */
-.keybinds,
-.keybinds * {
-  min-height: 0;
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  font-size: 0;
-  opacity: 0;
-}
-
 /* Prefix legend (footer) */
 .prefix-legend {
   font-size: 11px;

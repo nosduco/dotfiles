@@ -105,6 +105,7 @@ in
         symbols = 1;
       };
       force_keyboard_focus = true;
+      hide_action_hints = true;
       keybinds = {
         next = [ "ctrl j" ];
         previous = [ "ctrl k" ];
