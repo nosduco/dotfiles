@@ -41,20 +41,16 @@
   home.packages = with pkgs; [
     android-tools
     bun
-    cargo-tauri
     fnm
     nodejs
     pnpm
     python3
-    ruby
     rustup
-    trunk
     yarn
 
     # ai
     claude-code
     codex
-    cursor-cli
     rtk
 
     # lsp
@@ -84,7 +80,6 @@
     just
     ldns
     ncdu
-    pdftk
     pngquant
     scdl
     sshfs
