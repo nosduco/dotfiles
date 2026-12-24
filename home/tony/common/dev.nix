@@ -6,7 +6,6 @@
   # direnv
   programs.direnv = {
     enable = true;
-    nix-direnv.enable = true;
     silent = true;
     stdlib = ''
       layout_uv() {
@@ -23,7 +22,7 @@
   ];
 
   # node
-  programs.fish.interactiveShellInit = "fnm env --use-on-cd | source";
+  programs.fish.interactiveShellInit = "fnm env --use-on-cd --shell fish | source";
   programs.fish.shellAliases.nvm = "fnm";
 
   # pi

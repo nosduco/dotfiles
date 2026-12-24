@@ -3,7 +3,6 @@
   lib,
   age,
   coreutils,
-  findutils,
   git,
   gnused,
   nixos-anywhere,
@@ -15,7 +14,6 @@ writeShellApplication {
   runtimeInputs = [
     age
     coreutils
-    findutils
     git
     gnused
     nixos-anywhere

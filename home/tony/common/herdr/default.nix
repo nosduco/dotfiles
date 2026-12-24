@@ -81,6 +81,7 @@ in
     set -g pane-border-format "#{?@ag_host, #{?@ag_target,#[fg=${colors.green}],#[fg=${
       colors.${config.tide.contextColor}
     }]}#{@ag_host}#[default] #{@ag_agent} #{@ag_dir} ,}"
+    set -g status-interval 5
     set -ga status-left "#{?#(${lib.getExe ag} -c),#[fg=${colors.yellow}] #(${lib.getExe ag} -c) detached ,}"
   '';
 

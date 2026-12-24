@@ -62,9 +62,8 @@ attach() {
 }
 
 count() {
-  local shown
-  shown=$(tmux list-panes -a -F '#{@ag_term}' | jq -Rs 'split("\n")')
-  herdr agent list 2>/dev/null | jq -r --argjson s "$shown" '[.result.agents[] | select(.terminal_id | IN($s[]) | not)] | length' || true
+  herdr agent list 2>/dev/null | jq --rawfile shown <(tmux list-panes -a -F '#{@ag_term}') \
+    '[.result.agents[] | select(.terminal_id | IN($shown | split("\n")[]) | not)] | length' || true
 }
 
 case ${1:-} in

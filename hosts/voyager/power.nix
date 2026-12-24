@@ -9,8 +9,6 @@ let
     name = "voyager-power";
     runtimeInputs = with pkgs; [
       coreutils
-      findutils
-      gawk
       power-profiles-daemon
       systemd
       util-linux
