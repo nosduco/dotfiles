@@ -123,14 +123,8 @@ in
     settings.default_session.command = "${lib.getExe' pkgs.tuigreet "tuigreet"} --time --remember --cmd 'uwsm start -e -D Hyprland hyprland.desktop'";
   };
 
-  # audio
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
+  # tmp
+  boot.tmp.cleanOnBoot = true;
 
   # btrfs
   systemd.services."btrfs-scrub@".unitConfig.OnFailure = [ "btrfs-scrub-failed.service" ];

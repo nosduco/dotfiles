@@ -16,7 +16,6 @@
       {
         name = "origin";
         url = "https://github.com/nosduco/dotfiles.git";
-        branches.main.name = "main";
       }
     ];
     sshAllowedSignersPath = "${../../../keys/allowed_signers}";
@@ -45,7 +44,6 @@
       {
         name = "vmtest";
         url = "/var/lib/comin-vmtest";
-        branches.main.name = "main";
         poller.period = 5;
       }
     ];

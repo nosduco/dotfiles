@@ -63,29 +63,27 @@
   };
 
   outputs =
-    inputs@{ self, nixpkgs, ... }:
+    inputs@{ nixpkgs, ... }:
     let
       inherit (nixpkgs) lib;
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      diskoHosts = builtins.filter (h: builtins.pathExists ./hosts/${h}/disko.nix) (
-        builtins.attrNames self.nixosConfigurations
-      );
+      hosts = [
+        "daemon"
+        "nighthawk"
+        "voyager"
+      ];
     in
     {
-      nixosConfigurations =
-        lib.genAttrs
-          [
-            "nighthawk"
-            "voyager"
-            "daemon"
-          ]
-          (
-            host:
-            lib.nixosSystem {
-              specialArgs = { inherit inputs; };
-              modules = [ ./hosts/${host} ];
-            }
-          );
+      nixosConfigurations = lib.genAttrs hosts (
+        host:
+        lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/common/core
+            ./hosts/${host}
+          ];
+        }
+      );
 
       # format
       formatter.x86_64-linux = pkgs.nixfmt-tree;
@@ -93,7 +91,7 @@
       # install
       apps.x86_64-linux.install = {
         type = "app";
-        program = lib.getExe (pkgs.callPackage ./pkgs/install { hosts = diskoHosts; });
+        program = lib.getExe (pkgs.callPackage ./pkgs/install { inherit hosts; });
         meta.description = "Install a host with nixos-anywhere";
       };
 
@@ -138,7 +136,7 @@
                 '';
             }
           )
-        ) diskoHosts
+        ) hosts
       );
     };
 }

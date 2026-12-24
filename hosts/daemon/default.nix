@@ -6,11 +6,7 @@
 }:
 {
   imports = [
-    ../common/core
     ../common/optional/comin.nix
-    ../common/optional/dev.nix
-    ../common/optional/network.nix
-    ../common/optional/work.nix
     ./disko.nix
     ./hardware-configuration.nix
   ];
@@ -28,11 +24,9 @@
     config.services.prometheus.exporters.node.port
   ];
 
-  boot.tmp.cleanOnBoot = lib.mkForce false;
   networking.networkmanager.logLevel = "INFO";
 
   # docker
-  virtualisation.docker.enable = lib.mkForce false;
   virtualisation.docker.rootless = {
     enable = true;
     setSocketVariable = true;
@@ -168,7 +162,7 @@
     ];
   };
 
-  # coredumps: agent tooling crash-loops (tsserver heap OOM) wrote ~250 MB cores nobody reads
+  # coredumps
   systemd.coredump.settings.Coredump.Storage = "none";
 
   # zram

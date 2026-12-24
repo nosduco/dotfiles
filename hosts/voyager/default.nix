@@ -1,15 +1,12 @@
 {
   imports = [
-    ../common/core
     ../common/optional/comin.nix
     ../common/optional/comin-desktop.nix
     ../common/optional/desktop.nix
     ../common/optional/dev.nix
     ../common/optional/gaming.nix
-    ../common/optional/network.nix
     ../common/optional/printing.nix
     ../common/optional/secureboot.nix
-    ../common/optional/work.nix
     ./disko.nix
     ./hardware-configuration.nix
     ./network.nix

@@ -14,7 +14,9 @@
     inputs.disko.nixosModules.disko
     ./home-manager.nix
     ./fonts.nix
+    ./network.nix
     ./sops.nix
+    ./work.nix
   ];
 
   # platform
@@ -64,7 +66,6 @@
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
     kernelPackages = pkgs.linuxPackages_latest;
-    tmp.cleanOnBoot = true;
   };
 
   # hardware
@@ -76,6 +77,7 @@
 
   # btrfs
   services.btrfs.autoScrub.enable = true;
+  virtualisation.vmVariant.services.btrfs.autoScrub.enable = lib.mkForce false;
 
   # users
   users.users.tony = {
@@ -87,10 +89,10 @@
 
   # locale
   time.timeZone = "America/New_York";
-  i18n.defaultLocale = "en_US.UTF-8";
 
   # programs
   programs.fish.enable = true;
+  programs.nix-ld.enable = true;
   programs.nh = {
     enable = true;
     package = pkgs.symlinkJoin {
