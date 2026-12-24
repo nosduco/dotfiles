@@ -24,23 +24,18 @@
     config.services.prometheus.exporters.node.port
   ];
 
-  networking.networkmanager.logLevel = "INFO";
-
   # docker
   virtualisation.docker.rootless = {
     enable = true;
     setSocketVariable = true;
-  };
-  systemd.user.services.docker-cleanup = {
-    description = "Prune unused docker images and build cache";
-    after = [ "docker.service" ];
-    environment.DOCKER_HOST = "unix://%t/docker.sock";
-    path = [ config.virtualisation.docker.rootless.package ];
-    script = ''
-      docker image prune -a -f --filter until=48h
-      docker builder prune -f --filter until=48h
-    '';
-    startAt = "daily";
+    autoPrune = {
+      enable = true;
+      dates = "daily";
+      flags = [
+        "--all"
+        "--filter=until=48h"
+      ];
+    };
   };
 
   # auth logs
@@ -167,6 +162,10 @@
 
   # zram
   zramSwap.memoryPercent = 100;
+
+  # manuals
+  documentation.nixos.enable = false;
+  documentation.doc.enable = false;
 
   # sysrq
   boot.kernel.sysctl."kernel.sysrq" = 80;
