@@ -29,7 +29,15 @@
   };
 
   # stream deck
-  programs.streamcontroller.enable = true;
+  programs.streamcontroller = {
+    enable = true;
+    package = pkgs.streamcontroller.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace src/backend/WindowGrabber/Integrations/Hyprland.py \
+          --replace-warn "time.sleep(0.2)" "time.sleep(10)"
+      '';
+    });
+  };
 
   # esp32 usb serial flashing
   users.users.tony.extraGroups = [ "dialout" ];
