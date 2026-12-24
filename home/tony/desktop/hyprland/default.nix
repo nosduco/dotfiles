@@ -22,7 +22,7 @@ let
     runtimeInputs = with pkgs; [
       grimblast
       libnotify
-      tesseract
+      (tesseract.override { enableLanguages = [ "eng" ]; })
       wl-clipboard
       zbar
     ];
@@ -62,6 +62,8 @@ let
   };
 in
 {
+  imports = [ ./hyprlock.nix ];
+
   # hyprland
   wayland.windowManager.hyprland = {
     enable = true;
@@ -183,11 +185,4 @@ in
     pkgs.grimblast
     pkgs.hyprpicker
   ];
-
-  # hyprlock
-  programs.hyprlock = {
-    enable = true;
-    package = null;
-  };
-  catppuccin.hyprlock.useDefaultConfig = false;
 }

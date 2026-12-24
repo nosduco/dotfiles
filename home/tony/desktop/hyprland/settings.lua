@@ -36,12 +36,10 @@ hl.config({
       font_family = "monospace",
       font_size = 12,
       font_weight_active = "bold",
-      font_weight_inactive = "normal",
       height = 22,
       gradients = true,
       gradient_rounding = 10,
       indicator_height = 0,
-      gaps_in = 2,
       gaps_out = 4,
       blur = true,
       col = {

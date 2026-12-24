@@ -28,10 +28,7 @@ in
   home.packages = [ pkgs.android-studio ];
 
   # clipboard
-  services.wl-clip-persist = {
-    enable = true;
-    clipboardType = "regular";
-  };
+  services.wl-clip-persist.enable = true;
 
   # ssh
   programs.ssh.settings."nighthawk voyager".ProxyCommand =

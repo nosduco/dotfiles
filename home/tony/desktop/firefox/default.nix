@@ -216,30 +216,14 @@ in
       DisableFirefoxStudies = true;
       DisableFeedbackCommands = true;
       DisableFirefoxAccounts = true;
-      DontCheckDefaultBrowser = true;
       SkipTermsOfUse = true;
       NoDefaultBookmarks = true;
       PasswordManagerEnabled = false;
-      OfferToSaveLogins = false;
       AutofillAddressEnabled = false;
       AutofillCreditCardEnabled = false;
       DNSOverHTTPS.Enabled = false;
       GenerativeAI.Enabled = false;
-      FirefoxHome = {
-        SponsoredTopSites = false;
-        SponsoredStories = false;
-        Stories = false;
-      };
-      FirefoxSuggest = {
-        SponsoredSuggestions = false;
-        ImproveSuggest = false;
-      };
-      UserMessaging = {
-        ExtensionRecommendations = false;
-        FeatureRecommendations = false;
-        MoreFromMozilla = false;
-        SkipOnboarding = true;
-      };
+      FirefoxSuggest.OnlineEnabled = false;
       SearchEngines.Default = "DuckDuckGo";
       SanitizeOnShutdown = {
         Cache = true;

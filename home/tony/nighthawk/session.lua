@@ -1,25 +1,17 @@
 -- session
 local M = {}
 
-function M.start(steps, opts)
-  opts = opts or {}
-  local timeout = opts.timeout or 15000
+function M.start(steps, done)
   local opened = {}
   local i = 0
-  local gen = 0
   local sub
 
   local function next_step()
     i = i + 1
-    gen = gen + 1
     local s = steps[i]
     if not s then
-      if sub then
-        sub:remove()
-      end
-      if opts.done then
-        opts.done()
-      end
+      sub:remove()
+      done()
       return
     end
     if s.workspace then
@@ -38,16 +30,12 @@ function M.start(steps, opts)
       end
     end
     hl.exec_cmd("uwsm app -- " .. s.cmd)
-    if not s.class then
-      next_step()
-      return
-    end
-    local mine = gen
+    local mine = i
     hl.timer(function()
-      if gen == mine then
+      if i == mine then
         next_step()
       end
-    end, { timeout = timeout, type = "oneshot" })
+    end, { timeout = 15000, type = "oneshot" })
   end
 
   sub = hl.on("window.open", function(w)

@@ -45,7 +45,6 @@ in
       ];
     };
   };
-  home.packages = [ pkgs.libnotify ];
   xdg.configFile = {
     "elephant/desktopapplications.toml".source = toml.generate "desktopapplications.toml" {
       show_actions = true;

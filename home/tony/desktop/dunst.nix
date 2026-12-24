@@ -1,11 +1,12 @@
 {
   colors,
   config,
-  lib,
+  pkgs,
   ...
 }:
 {
   # dunst
+  home.packages = [ pkgs.libnotify ];
   catppuccin.dunst.enable = false;
   services.dunst = {
     enable = true;
@@ -16,12 +17,14 @@
         monitor = config.host.monitors.main;
         show_age_threshold = -1;
         width = 320;
-        height = 500;
+        height = "(0, 500)";
         origin = "bottom-right";
-        offset = "10x12";
+        offset = "(10, 12)";
         progress_bar_height = 14;
         frame_width = 2;
         frame_color = colors.accent;
+        background = colors.base;
+        foreground = colors.text;
         highlight = colors.accent;
         show_indicators = false;
         line_height = 8;
@@ -32,19 +35,6 @@
         max_icon_size = 48;
         corner_radius = 10;
       };
-      urgency_low = {
-        background = colors.base;
-        foreground = colors.text;
-      };
-      urgency_normal = {
-        background = colors.base;
-        foreground = colors.text;
-      };
-      urgency_critical = {
-        background = colors.base;
-        foreground = colors.text;
-        frame_color = colors.accent;
-      };
       ntfy_image = {
         category = "ntfy.image";
         icon_position = "top";
@@ -52,6 +42,4 @@
       };
     };
   };
-  xdg.configFile."dunst/dunstrc".onChange =
-    "${lib.getExe' config.services.dunst.package "dunstctl"} reload || true";
 }

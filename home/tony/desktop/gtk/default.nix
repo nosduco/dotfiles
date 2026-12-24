@@ -6,7 +6,6 @@
   ...
 }:
 let
-  hex = name: colors.${name};
   semantic = {
     accent_color = "accent";
     accent_bg_color = "accent";
@@ -44,56 +43,25 @@ let
     popover_fg_color = "text";
     scrollbar_outline_color = "surface0";
   };
-  shades = lib.listToAttrs (
-    lib.concatMap
-      (
-        { name, color }:
-        map (i: lib.nameValuePair "${name}_${toString i}" color) (lib.range 1 5)
-      )
-      [
-        {
-          name = "blue";
-          color = "blue";
-        }
-        {
-          name = "green";
-          color = "green";
-        }
-        {
-          name = "yellow";
-          color = "yellow";
-        }
-        {
-          name = "orange";
-          color = "peach";
-        }
-        {
-          name = "red";
-          color = "red";
-        }
-        {
-          name = "purple";
-          color = "mauve";
-        }
-        {
-          name = "brown";
-          color = "flamingo";
-        }
-        {
-          name = "light";
-          color = "text";
-        }
-        {
-          name = "dark";
-          color = "crust";
-        }
-      ]
-  );
+  shades =
+    lib.concatMapAttrs
+      (name: color: lib.genAttrs' (lib.range 1 5) (i: lib.nameValuePair "${name}_${toString i}" color))
+      {
+        blue = "blue";
+        green = "green";
+        yellow = "yellow";
+        orange = "peach";
+        red = "red";
+        purple = "mauve";
+        brown = "flamingo";
+        light = "text";
+        dark = "crust";
+      };
   defines = lib.concatStrings (
-    lib.mapAttrsToList (n: c: "@define-color ${n} ${hex c};\n") (semantic // shades)
+    lib.mapAttrsToList (n: c: "@define-color ${n} ${colors.${c}};\n") (semantic // shades)
   );
   vars = lib.concatStrings (
-    lib.mapAttrsToList (n: c: "  --${lib.replaceStrings [ "_" ] [ "-" ] n}: ${hex c};\n") semantic
+    lib.mapAttrsToList (n: c: "  --${lib.replaceStrings [ "_" ] [ "-" ] n}: ${colors.${c}};\n") semantic
   );
   icons = pkgs.catppuccin-papirus-folders.override {
     inherit (config.catppuccin.gtk.icon) accent flavor;

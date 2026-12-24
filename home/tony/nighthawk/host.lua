@@ -33,11 +33,9 @@ hl.on("hyprland.start", function()
     { workspace = "name:top-monitor", cmd = "spotify", class = "spotify" },
     { focus = "spotify", preselect = "r", cmd = "io.github.alainm23.planify", class = "io.github.alainm23.planify" },
     { focus = "io.github.alainm23.planify", preselect = "d", cmd = "gnome-calendar", class = "org.gnome.Calendar" },
-  }, {
-    done = function()
-      hl.dispatch(hl.dsp.focus({ workspace = 1 }))
-    end,
-  })
+  }, function()
+    hl.dispatch(hl.dsp.focus({ workspace = 1 }))
+  end)
   hl.timer(function()
     hl.exec_cmd("xrandr --output " .. m.main .. " --primary")
   end, { timeout = 5000, type = "oneshot" })

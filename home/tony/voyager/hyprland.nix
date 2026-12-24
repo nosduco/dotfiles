@@ -77,8 +77,5 @@ in
   dconf.settings."org/gnome/nm-applet".disable-connected-notifications = true;
 
   # hyprlock
-  programs.hyprlock.settings = import ../desktop/hyprland/hyprlock.nix {
-    monitor = "";
-    brightness = 0.4;
-  };
+  programs.hyprlock.settings.background.brightness = 0.4;
 }

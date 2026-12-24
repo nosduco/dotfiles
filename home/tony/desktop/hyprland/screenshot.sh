@@ -1,9 +1,5 @@
-
 OUTPUT_DIR="$(xdg-user-dir PICTURES)/screenshots"
-
-if [[ ! -d "$OUTPUT_DIR" ]]; then
-  mkdir -p "$OUTPUT_DIR"
-fi
+mkdir -p "$OUTPUT_DIR"
 
 pkill slurp || grimblast --freeze save "${1:-area}" - |
   satty --filename - \

@@ -1,10 +1,6 @@
-/* Reset all elements */
+/* Reset, then base typography */
 * {
   all: unset;
-}
-
-/* Base typography */
-* {
   font-family: sans-serif;
   font-size: 15px;
   color: @text;
@@ -18,11 +14,7 @@ entry {
   min-height: 24px;
 }
 
-/* Icon size classes */
-.normal-icons {
-  -gtk-icon-size: 16px;
-}
-
+/* Icon size */
 .large-icons {
   -gtk-icon-size: 32px;
 }
@@ -42,12 +34,6 @@ scrollbar {
   min-width: 600px;
 }
 
-.preview-box,
-.elephant-hint,
-.placeholder {
-  color: @text;
-}
-
 /* Search container */
 .search-container {
   background: @base;
@@ -57,30 +43,16 @@ scrollbar {
 
 /* Input field */
 .input {
-  background: none;
-  color: @text;
   padding: 0;
 }
 
 .input placeholder {
   opacity: 0.5;
-  color: @text;
-}
-
-.input:focus,
-.input:active {
-  box-shadow: none;
-  outline: none;
 }
 
 /* Content container */
 .content-container {
   min-height: 400px;
-}
-
-/* List */
-.list {
-  background: transparent;
 }
 
 /* Item box */
@@ -123,16 +95,11 @@ child:selected .item-box {
   border: 1px solid alpha(@border, 0.25);
   padding: 10px;
   border-radius: 10px;
-  color: @text;
 }
 
-/* Hide dynamic keybind hints — walker forces visibility, so we collapse via CSS */
+/* Hide dynamic keybind hints: walker forces visibility, so we collapse via CSS */
 .keybinds,
-.keybinds *,
-.keybind,
-.keybind-button,
-.keybind-label,
-.keybind-bind {
+.keybinds * {
   min-height: 0;
   min-width: 0;
   padding: 0;
@@ -149,9 +116,4 @@ child:selected .item-box {
   margin-top: 4px;
   padding-top: 8px;
   border-top: 1px solid alpha(@border, 0.2);
-}
-
-.prefix-legend b {
-  color: @selected-text;
-  font-weight: bold;
 }

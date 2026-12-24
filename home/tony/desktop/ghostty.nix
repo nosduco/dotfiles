@@ -1,4 +1,3 @@
-{ ... }:
 {
   # ghostty
   home.sessionVariables.TERMINAL = "ghostty";

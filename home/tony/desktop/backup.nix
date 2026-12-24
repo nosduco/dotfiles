@@ -58,7 +58,6 @@ let
     name = "kopia-backup";
     runtimeInputs = with pkgs; [
       coreutils
-      jq
       kopia
       libnotify
       openssh
@@ -67,10 +66,11 @@ let
       state="''${XDG_STATE_HOME:-$HOME/.local/state}"
       last="$state/kopia-last-success"
       stale="$state/kopia-stale"
+      mkdir -p "$state"
       if ! timeout 5 bash -c '</dev/tcp/tux-pve.nosnet/22' 2>/dev/null; then
         age=$(( $(date +%s) - $(stat -c %Y "$last" 2>/dev/null || echo 0) ))
         if [ "$age" -gt 259200 ] && [ ! -e "$stale" ]; then
-          mkdir -p "$state" && touch "$stale"
+          touch "$stale"
           notify-send -u critical -a System System "No backup in 3 days: can't reach server."
         fi
         exit 0
@@ -85,27 +85,16 @@ let
       }
       kopia repository status >/dev/null 2>&1 || repo connect || repo create
       if [ "$(cat "$state/kopia-policy" 2>/dev/null)" != ${stamp} ]; then
-        args=()
-        while IFS= read -r p; do
-          [ -n "$p" ] && args+=(--remove-ignore "$p")
-        done < <(kopia policy show ${target} --json | jq -r '.files.ignore[]?')
-        kopia policy set ${target} ${lib.escapeShellArgs policy} "''${args[@]}"
-        kopia policy set ${target} ${
-          lib.escapeShellArgs (
-            lib.concatMap (p: [
-              "--add-ignore"
-              p
-            ]) ignores
-          )
-        }
-        mkdir -p "$state" && echo ${stamp} > "$state/kopia-policy"
+        kopia policy set ${target} ${lib.escapeShellArgs policy} --clear-ignore
+        kopia policy set ${target} ${lib.escapeShellArgs (map (p: "--add-ignore=${p}") ignores)}
+        echo ${stamp} > "$state/kopia-policy"
       fi
       present=()
       for source in ${lib.escapeShellArgs sources}; do
         if [ -e "$source" ]; then present+=("$source"); fi
       done
       kopia snapshot create "''${present[@]}"
-      mkdir -p "$state" && touch "$last"
+      touch "$last"
     '';
   };
 in
@@ -163,7 +152,7 @@ in
       };
       Service = {
         Type = "oneshot";
-        ExecStart = "${kopia-backup}/bin/kopia-backup";
+        ExecStart = lib.getExe kopia-backup;
         Nice = 19;
         IOSchedulingClass = "idle";
       };

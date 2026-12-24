@@ -26,20 +26,11 @@ let
   notes = "${config.home.homeDirectory}/notes";
   system = pkgs.stdenv.hostPlatform.system;
   spicePkgs = inputs.spicetify-nix.legacyPackages.${system};
-  claude-desktop-base = inputs.claude-desktop.packages.${system}.default.override {
+  claude-desktop = inputs.claude-desktop.packages.${system}.default.override {
     claude-code = pkgs.claude-code;
     qemu = null;
     OVMF = null;
     virtiofsd = null;
-  };
-  claude-desktop = pkgs.symlinkJoin {
-    name = "claude-desktop";
-    paths = [ claude-desktop-base ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postBuild = ''
-      wrapProgram $out/bin/claude-desktop \
-        --set CHROME_DEVEL_SANDBOX ${claude-desktop-base}/lib/claude-desktop/chrome-sandbox
-    '';
   };
   accent = colors.hsl.accent;
   prefix = "${config.home.homeDirectory}/games/battlenet";

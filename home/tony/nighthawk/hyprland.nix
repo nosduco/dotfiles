@@ -1,7 +1,4 @@
 { config, ... }:
-let
-  monitors = config.host.monitors;
-in
 {
   # hyprland
   host.monitors = import ./monitors.nix;
@@ -32,5 +29,8 @@ in
   };
 
   # hyprlock
-  programs.hyprlock.settings = import ../desktop/hyprland/hyprlock.nix { monitor = monitors.main; };
+  programs.hyprlock.settings = {
+    input-field.monitor = config.host.monitors.main;
+    label.monitor = config.host.monitors.main;
+  };
 }
