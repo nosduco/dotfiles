@@ -1,8 +1,24 @@
 local M = {}
 
+M.pick_dir = function(name)
+  Snacks.picker.pick("files", {
+    cmd = "fd",
+    args = { "--type", "d", "--max-depth", "1" },
+    dirs = { vim.fn.expand "$HOME" .. "/" .. name },
+    confirm = function(picker, item)
+      picker:close()
+      if item then
+        vim.cmd("cd " .. item.file)
+        Snacks.picker.files()
+      end
+    end,
+  })
+end
+
 M.opts = {
   shortcut_type = "number",
   config = {
+    -- dashboard-nvim string.dumps the actions, so they cannot use upvalues
     shortcut = {
       {
         desc = "󰱼 Find Files",
@@ -31,18 +47,7 @@ M.opts = {
         desc = " Projects",
         group = "@string",
         action = function()
-          Snacks.picker.pick("files", {
-            cmd = "fd",
-            args = { "--type", "d", "--max-depth", "1" },
-            dirs = { vim.fn.expand "$HOME" .. "/projects" },
-            confirm = function(picker, item)
-              picker:close()
-              if item then
-                vim.cmd("cd " .. item.file)
-                Snacks.picker.files()
-              end
-            end,
-          })
+          require("configs.dashboard").pick_dir "projects"
         end,
         key = "p",
       },
@@ -50,18 +55,7 @@ M.opts = {
         desc = " Work",
         group = "@file",
         action = function()
-          Snacks.picker.pick("files", {
-            cmd = "fd",
-            args = { "--type", "d", "--max-depth", "1" },
-            dirs = { vim.fn.expand "$HOME" .. "/work" },
-            confirm = function(picker, item)
-              picker:close()
-              if item then
-                vim.cmd("cd " .. item.file)
-                Snacks.picker.files()
-              end
-            end,
-          })
+          require("configs.dashboard").pick_dir "work"
         end,
         key = "w",
       },

@@ -17,6 +17,7 @@ o.smartindent = true
 o.fillchars = { eob = " " }
 o.mouse = "a"
 o.number = true
+o.relativenumber = true
 o.numberwidth = 2
 o.ruler = false
 o.shortmess:append "sI"
@@ -28,10 +29,6 @@ o.undofile = true
 o.updatetime = 250
 o.whichwrap:append "<>[]hl"
 
--- Disable unused providers
-g.loaded_perl_provider = 0
-g.loaded_ruby_provider = 0
-
 -- Auto resize panes when resizing nvim window
 autocmd("VimResized", {
   pattern = "*",
@@ -41,20 +38,10 @@ autocmd("VimResized", {
 -- Neovim Terminal settings
 autocmd("TermOpen", {
   pattern = "*",
-  command = "setlocal nonumber norelativenumber",
-})
-
-autocmd("TermOpen", {
-  pattern = "*",
   command = "startinsert",
 })
 
-autocmd("BufWinEnter", {
-  pattern = "term://*",
-  command = "startinsert",
-})
-
-autocmd("WinEnter", {
+autocmd({ "BufWinEnter", "WinEnter" }, {
   pattern = "term://*",
   command = "startinsert",
 })
@@ -62,7 +49,7 @@ autocmd("WinEnter", {
 autocmd("TermClose", {
   pattern = "*",
   callback = function(event)
-    if vim.v.event.status == 0 then
+    if vim.v.event.status == 0 and vim.api.nvim_buf_is_valid(event.buf) then
       vim.api.nvim_buf_delete(event.buf, { force = true })
     end
   end,
@@ -71,17 +58,16 @@ autocmd("TermClose", {
 -- Hide the command line
 vim.o.cmdheight = 0
 
--- Enable relative line numbers
-vim.cmd "set rnu!"
-
 -- Set underscores as keyword for horizontal movement
 vim.cmd "set iskeyword-=_"
 
 -- Fix Terraform filetyping
-vim.cmd [[silent! autocmd! filetypedetect BufRead,BufNewFile *.tf]]
-vim.cmd [[autocmd BufRead,BufNewFile .terraformrc,terraform.rc set filetype=hcl]]
-vim.cmd [[autocmd BufRead,BufNewFile *.tf set filetype=terraform]]
-vim.cmd [[autocmd BufRead,BufNewFile *.tfstate,*.tfstate.backup set filetype=json]]
+g.filetype_tf = "terraform"
+vim.filetype.add {
+  extension = { tfstate = "json" },
+  filename = { [".terraformrc"] = "hcl", ["terraform.rc"] = "hcl" },
+  pattern = { [".*%.tfstate%.backup"] = "json" },
+}
 
 -- Conceal setting for Obsidian
 vim.opt.conceallevel = 1
@@ -90,7 +76,7 @@ vim.opt.conceallevel = 1
 vim.opt.scrolloff = 999
 
 -- Snacks Picker highlights
-vim.api.nvim_create_autocmd("ColorScheme", {
+autocmd("ColorScheme", {
   callback = function()
     local C = require("catppuccin.palettes").get_palette "mocha"
     local accent = C[vim.g.catppuccin_accent]
@@ -100,7 +86,6 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     vim.api.nvim_set_hl(0, "SnacksPickerFile", { fg = C.text })
   end,
 })
-vim.cmd "doautocmd ColorScheme"
 
 -- Search Options
 vim.opt.ignorecase = true

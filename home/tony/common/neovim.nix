@@ -28,7 +28,6 @@
       nixfmt
       prettier
       ruff
-      rustfmt
       stylua
       # lint
       actionlint

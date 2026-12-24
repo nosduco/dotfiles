@@ -25,7 +25,7 @@ map("n", "<leader>rn", "<cmd>set rnu!<CR>", { desc = "Toggle relative numbers" }
 
 -- Format
 map({ "n", "x" }, "<leader>fm", function()
-  require("conform").format { lsp_fallback = true }
+  require("conform").format()
 end, { desc = "Format file" })
 
 -- Diagnostics
@@ -63,7 +63,7 @@ map("n", "<leader>df", "<cmd> DiffviewOpen <CR>", { desc = "View git diff intera
 
 -- Terminal
 map("t", "<C-x>", "<C-\\><C-N>", { desc = "Exit terminal mode" })
-map("t", "<Esc>", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true), { desc = "Escape terminal mode" })
+map("t", "<Esc>", "<C-\\><C-N>", { desc = "Escape terminal mode" })
 
 -- Line Manipulation
 map("v", "J", ":m '>+1<CR>gv=gv", { remap = true, desc = "Move selected lines down" })
@@ -79,60 +79,27 @@ map("n", "<S-tab>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" }
 map("n", "<leader>x", "<cmd>bdelete<CR>", { desc = "Close buffer" })
 
 -- Tabs
-map("n", "<C-a>1", "1gt", { desc = "Go to tab #1" })
-map("n", "<C-a>2", "2gt", { desc = "Go to tab #2" })
-map("n", "<C-a>3", "3gt", { desc = "Go to tab #3" })
-map("n", "<C-a>4", "4gt", { desc = "Go to tab #4" })
-map("n", "<C-a>5", "5gt", { desc = "Go to tab #5" })
-map("n", "<C-a>6", "6gt", { desc = "Go to tab #6" })
 map("n", "<leader>tn", "<cmd> tabnew <CR>", { desc = "Open new tab" })
-map("n", "<leader>t1", "1gt", { desc = "Go to tab #1" })
-map("n", "<leader>t2", "2gt", { desc = "Go to tab #2" })
-map("n", "<leader>t3", "3gt", { desc = "Go to tab #3" })
-map("n", "<leader>t4", "4gt", { desc = "Go to tab #4" })
-map("n", "<leader>t5", "5gt", { desc = "Go to tab #5" })
-map("n", "<leader>t6", "6gt", { desc = "Go to tab #6" })
+for i = 1, 6 do
+  local desc = "Go to tab #" .. i
+  map("n", "<leader>t" .. i, i .. "gt", { desc = desc })
+  map("n", "<C-a>" .. i, i .. "gt", { desc = desc })
+  map("t", "<C-a>" .. i, "<C-\\><C-N>" .. i .. "gt", { desc = desc })
+end
 
 -- Multiplexer Navigation (Terminal splits)
 map("n", "<C-a>i", "<cmd> vsplit | terminal <CR>", { desc = "Create terminal vertical split" })
 map("n", "<C-a>s", "<cmd> split | terminal <CR>", { desc = "Create terminal horizontal split" })
 map("n", "<C-a>c", "<cmd> tabnew | terminal <CR>", { desc = "Create new terminal tab" })
-map("t", "<C-a>1", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "1gt", { desc = "Go to tab #1" })
-map("t", "<C-a>2", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "2gt", { desc = "Go to tab #2" })
-map("t", "<C-a>3", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "3gt", { desc = "Go to tab #3" })
-map("t", "<C-a>4", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "4gt", { desc = "Go to tab #4" })
-map("t", "<C-a>5", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "5gt", { desc = "Go to tab #5" })
-map("t", "<C-a>6", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "6gt", { desc = "Go to tab #6" })
-map(
-  "t",
-  "<C-a>i",
-  vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "<cmd> vsplit | terminal<CR>",
-  { desc = "Create terminal vertical split" }
-)
-map(
-  "t",
-  "<C-a>s",
-  vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "<cmd> split | terminal<CR>",
-  { desc = "Create terminal horizontal split" }
-)
-map(
-  "t",
-  "<C-a>c",
-  vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true) .. "<cmd> tabnew | terminal<CR>",
-  { desc = "Create new terminal tab" }
-)
+map("t", "<C-a>i", "<C-\\><C-N><cmd> vsplit | terminal<CR>", { desc = "Create terminal vertical split" })
+map("t", "<C-a>s", "<C-\\><C-N><cmd> split | terminal<CR>", { desc = "Create terminal horizontal split" })
+map("t", "<C-a>c", "<C-\\><C-N><cmd> tabnew | terminal<CR>", { desc = "Create new terminal tab" })
 
 -- Comments (native gcc/gc, remapped to C-/)
 map("n", "<C-_>", "gcc", { remap = true, desc = "Toggle comment under current line" })
 map("n", "<C-/>", "gcc", { remap = true, desc = "Toggle comment under current line" })
 map("v", "<C-_>", "gc", { remap = true, desc = "Toggle comments for selected lines" })
 map("v", "<C-/>", "gc", { remap = true, desc = "Toggle comments for selected lines" })
-
--- Allow clipboard copy paste in neovim
-map("", "<C-S-v>", "+p<CR>", { noremap = true, silent = true })
-map("!", "<C-S-v>", "<C-R>+", { noremap = true, silent = true })
-map("t", "<C-S-v>", "<C-R>+", { noremap = true, silent = true })
-map("v", "<C-S-v>", "<C-R>+", { noremap = true, silent = true })
 
 -- WhichKey
 map("n", "<leader>wK", "<cmd>WhichKey <CR>", { desc = "Show all keymaps" })
@@ -171,7 +138,7 @@ map("n", "<leader>tt", function()
   require("neotest").summary.toggle()
 end, { desc = "Toggle tests pane" })
 map("n", "<leader>tc", function()
-  require("neotest").output.toggle()
+  require("neotest").output_panel.toggle()
 end, { desc = "Toggle test output pane" })
 
 -- Remote Development

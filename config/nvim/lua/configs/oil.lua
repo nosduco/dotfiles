@@ -4,12 +4,8 @@ M.opts = {
   keymaps = {
     ["<C-s>"] = "actions.select_vsplit",
     ["<C-i>"] = "actions.select_split",
-    ["<C-l>"] = function()
-      require("smart-splits").move_cursor_right()
-    end,
-    ["<C-h>"] = function()
-      require("smart-splits").move_cursor_left()
-    end,
+    ["<C-l>"] = false,
+    ["<C-h>"] = false,
     ["r"] = "actions.refresh",
     ["p"] = "actions.preview",
     ["x"] = "actions.open_external",

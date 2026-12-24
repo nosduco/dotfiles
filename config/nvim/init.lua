@@ -1,11 +1,10 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
-vim.g.catppuccin_accent = vim.g.catppuccin_accent or "peach"
 
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   local repo = "https://github.com/folke/lazy.nvim.git"
   vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
 end
@@ -19,16 +18,16 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
--- Load colorscheme
-vim.cmd.colorscheme "catppuccin-mocha"
-
 -- Load options
 require "options"
+
+-- Load colorscheme
+vim.cmd.colorscheme "catppuccin-mocha"
 
 -- Autocmds
 local autocmd = vim.api.nvim_create_autocmd
 
--- Treesitter: enable highlight, folds, and indent per filetype (main-branch API)
+-- Treesitter: enable highlight and indent per filetype (main-branch API)
 local ts_config = require "configs.treesitter"
 autocmd("FileType", {
   pattern = "*",

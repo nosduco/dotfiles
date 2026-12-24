@@ -1,12 +1,6 @@
-local present, conform = pcall(require, "conform")
-
-if not present then
-  return
-end
-
 local node = { "prettier" }
 
-conform.setup {
+require("conform").setup {
   formatters_by_ft = {
     typescript = node,
     javascript = node,
@@ -19,8 +13,6 @@ conform.setup {
     markdown = { "markdownlint" },
     nix = { "nixfmt" },
   },
-  format_after_save = {
-    lsp_fallback = true,
-  },
-  notify_on_error = true,
+  default_format_opts = { lsp_format = "fallback" },
+  format_after_save = {},
 }

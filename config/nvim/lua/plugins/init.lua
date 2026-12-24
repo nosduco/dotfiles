@@ -6,32 +6,14 @@ local oil = require "configs.oil"
 local obsidian = require "configs.obsidian"
 
 return {
-  -- Core
-  "nvim-lua/plenary.nvim",
-
   -- Colorscheme
   {
     "catppuccin/nvim",
     name = "catppuccin",
     priority = 1000,
     lazy = false,
-    opts = {
-      flavour = "mocha",
-      integrations = {
-        blink_cmp = true,
-        dashboard = true,
-        diffview = true,
-        flash = true,
-        gitsigns = true,
-        indent_blankline = { enabled = true },
-        native_lsp = { enabled = true },
-        nvim_surround = true,
-        snacks = true,
-        treesitter = true,
-        treesitter_context = true,
-        which_key = true,
-      },
-    },
+    -- auto_integrations is off by default in versions before 2026-07-19
+    opts = { flavour = "mocha", auto_integrations = true },
   },
 
   -- Statusline
@@ -69,7 +51,7 @@ return {
         },
         sections = {
           lualine_a = { "mode" },
-          lualine_b = { { "filename", path = 0 } },
+          lualine_b = { "filename" },
           lualine_c = { "branch", "diff" },
           lualine_x = { "diagnostics", lsp_name },
           lualine_y = { cwd },
@@ -90,13 +72,7 @@ return {
       hl.fill = { bg = C.mantle }
 
       require("bufferline").setup {
-        options = {
-          close_command = "bdelete! %d",
-          diagnostics = "nvim_lsp",
-          separator_style = "thin",
-          offsets = {},
-          themable = true,
-        },
+        options = { diagnostics = "nvim_lsp" },
         highlights = hl,
       }
     end,
@@ -112,7 +88,6 @@ return {
         change = { text = "│" },
         delete = { text = "󰍵" },
         topdelete = { text = "‾" },
-        changedelete = { text = "~" },
         untracked = { text = "│" },
       },
     },
@@ -155,6 +130,7 @@ return {
     dependencies = {
       {
         "mfussenegger/nvim-lint",
+        event = "BufReadPre",
         config = function()
           require "configs.lint"
         end,
@@ -178,7 +154,6 @@ return {
     event = { "InsertEnter", "CmdLineEnter" },
 
     dependencies = {
-      "rafamadriz/friendly-snippets",
       {
         "L3MON4D3/LuaSnip",
         dependencies = "rafamadriz/friendly-snippets",
@@ -186,8 +161,6 @@ return {
         config = function(_, opts)
           require("luasnip").config.set_config(opts)
           require("luasnip.loaders.from_vscode").lazy_load()
-          require("luasnip.loaders.from_snipmate").load()
-          require("luasnip.loaders.from_lua").load()
         end,
       },
       {
@@ -199,11 +172,8 @@ return {
       },
     },
 
-    opts_extend = { "sources.default" },
-
     opts = {
       snippets = { preset = "luasnip" },
-      cmdline = { enabled = true },
       appearance = { nerd_font_variant = "normal" },
       fuzzy = { implementation = "prefer_rust" },
 
@@ -224,7 +194,6 @@ return {
           scrollbar = false,
           border = "single",
           draw = {
-            padding = { 1, 1 },
             columns = { { "label" }, { "kind_icon" }, { "kind" } },
           },
         },
@@ -249,21 +218,11 @@ return {
     branch = "main",
     lazy = false,
     build = ":TSUpdate",
-    dependencies = {
-      {
-        "nvim-treesitter/nvim-treesitter-context",
-        lazy = false,
-        opts = {},
-        config = function(_, opts)
-          require("treesitter-context").setup(opts)
-        end,
-      },
-    },
+    dependencies = { "nvim-treesitter/nvim-treesitter-context" },
     config = function()
       require("nvim-treesitter").install(treesitter.ensure_installed)
     end,
   },
-
 
   -- File Browser
   {
@@ -289,12 +248,7 @@ return {
     "mfussenegger/nvim-dap",
     ft = { "javascript", "typescript" },
     dependencies = {
-      {
-        "theHamsta/nvim-dap-virtual-text",
-        config = function()
-          require("nvim-dap-virtual-text").setup()
-        end,
-      },
+      { "theHamsta/nvim-dap-virtual-text", opts = {} },
     },
     config = function()
       require "configs.dap"
@@ -303,18 +257,13 @@ return {
   {
     "rcarriga/nvim-dap-ui",
     dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
-    config = function()
-      require("dapui").setup()
-    end,
+    opts = {},
   },
 
   -- Testing
   {
     "nvim-neotest/neotest",
-    dependencies = {
-      "nvim-neotest/neotest-jest",
-      "antoinemadec/FixCursorHold.nvim",
-    },
+    dependencies = { "nvim-neotest/neotest-jest" },
     ft = { "javascript", "typescript" },
     config = function()
       require("neotest").setup {
@@ -350,25 +299,28 @@ return {
   {
     "windwp/nvim-ts-autotag",
     ft = { "html", "javascript", "javascriptreact", "markdown", "typescript", "typescriptreact", "xml" },
-    config = function()
-      require("nvim-ts-autotag").setup()
-    end,
+    opts = {},
   },
 
   -- Highlight Comments
   {
     "folke/todo-comments.nvim",
     event = "VeryLazy",
-    config = function()
-      require("todo-comments").setup()
-    end,
+    opts = {},
   },
 
   -- Remote Development
   {
     "NOSDuco/remote-sshfs.nvim",
     dev = true,
-    lazy = false,
+    cmd = {
+      "RemoteSSHFSConnect",
+      "RemoteSSHFSDisconnect",
+      "RemoteSSHFSEdit",
+      "RemoteSSHFSFindFiles",
+      "RemoteSSHFSLiveGrep",
+      "RemoteSSHFSReload",
+    },
     opts = remotesshfs.opts,
   },
 
@@ -377,9 +329,7 @@ return {
     "kylechui/nvim-surround",
     version = "*",
     event = "VeryLazy",
-    config = function()
-      require("nvim-surround").setup()
-    end,
+    opts = {},
   },
 
   -- Motion/Flash
@@ -420,16 +370,13 @@ return {
     "iamcco/markdown-preview.nvim",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     build = "cd app && yarn install",
-    init = function()
-      vim.g.mkdp_filetypes = { "markdown" }
-    end,
     ft = { "markdown" },
   },
 
   -- Force good Vim habits
   {
     "m4xshen/hardtime.nvim",
-    dependencies = { "MunifTanjim/nui.nvim", "nvim-lua/plenary.nvim" },
+    dependencies = { "MunifTanjim/nui.nvim" },
     opts = {},
     lazy = false,
   },
@@ -438,13 +385,9 @@ return {
   {
     "obsidian-nvim/obsidian.nvim",
     version = "*",
-    lazy = true,
     ft = "markdown",
     cmd = "Obsidian",
     opts = obsidian.opts,
-    config = function(_, opts)
-      require("obsidian").setup(opts)
-    end,
   },
 
   -- TypeScript Tools
@@ -465,20 +408,15 @@ return {
     lazy = false,
     opts = {
       scroll = {
-        enabled = true,
         animate = {
-          duration = { step = 10, total = 75 },
+          duration = { total = 75 },
         },
       },
       picker = {
-        ui_select = true,
         layout = {
           preset = "default",
         },
         matcher = {
-          fuzzy = true,
-          smartcase = true,
-          ignorecase = true,
           frecency = true,
         },
         win = {
@@ -519,8 +457,6 @@ return {
   {
     "MagicDuck/grug-far.nvim",
     cmd = "GrugFar",
-    config = function()
-      require("grug-far").setup {}
-    end,
+    opts = {},
   },
 }

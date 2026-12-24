@@ -1,8 +1,4 @@
-local present, lint = pcall(require, "lint")
-
-if not present then
-  return
-end
+local lint = require "lint"
 
 lint.linters.markdownlint.args = {
   "--stdin",
@@ -20,9 +16,8 @@ lint.linters_by_ft = {
   nix = { "statix", "deadnix" },
 }
 
-local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
-vim.api.nvim_create_autocmd({ "BufWritePost", "BufEnter", "InsertLeave" }, {
-  group = lint_augroup,
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
+  group = vim.api.nvim_create_augroup("lint", { clear = true }),
   callback = function(args)
     lint.try_lint()
     lint.try_lint "codespell"

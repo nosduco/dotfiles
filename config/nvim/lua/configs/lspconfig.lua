@@ -19,49 +19,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- LSP capabilities (for blink.cmp completion)
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities.textDocument.completion.completionItem = {
-  documentationFormat = { "markdown", "plaintext" },
-  snippetSupport = true,
-  preselectSupport = true,
-  insertReplaceSupport = true,
-  labelDetailsSupport = true,
-  deprecatedSupport = true,
-  commitCharactersSupport = true,
-  tagSupport = { valueSet = { 1 } },
-  resolveSupport = {
-    properties = { "documentation", "detail", "additionalTextEdits" },
-  },
-}
-
 -- Configure diagnostic display
 vim.diagnostic.config {
   virtual_text = { prefix = "" },
-  signs = true,
-  underline = true,
-  update_in_insert = false,
   float = { border = "single" },
 }
 
--- Default server config
-vim.lsp.config("*", {
-  capabilities = capabilities,
-})
-
 -- Servers with default config
-local servers = {
-  "html",
-  "cssls",
-  "graphql",
-  "dockerls",
-  "tailwindcss",
-  "eslint",
-}
-
-for _, server in ipairs(servers) do
-  vim.lsp.enable(server)
-end
+vim.lsp.enable { "html", "cssls", "graphql", "dockerls", "tailwindcss", "eslint" }
 
 -- Lua LSP
 vim.lsp.config("lua_ls", {
@@ -78,21 +43,18 @@ vim.lsp.config("lua_ls", {
     },
   },
 })
-vim.lsp.enable("lua_ls")
+vim.lsp.enable "lua_ls"
 
 -- TypeScript (uses typescript-tools plugin)
-require("typescript-tools").setup {
-  capabilities = capabilities,
-}
+require("typescript-tools").setup {}
 
 -- OpenTofu
-vim.lsp.enable("tofu_ls")
+vim.lsp.enable "tofu_ls"
 
 -- Nix
 vim.lsp.config("nixd", {
   settings = {
     nixd = {
-      formatting = { command = { "nixfmt" } },
       options = {
         nixos = { expr = '(builtins.getFlake "/home/tony/.dotfiles").nixosConfigurations.nighthawk.options' },
         home_manager = {
@@ -102,7 +64,7 @@ vim.lsp.config("nixd", {
     },
   },
 })
-vim.lsp.enable("nixd")
+vim.lsp.enable "nixd"
 
 -- Rust (rustaceanvim handles LSP automatically, no setup needed here)
 
@@ -115,7 +77,7 @@ vim.lsp.config("jsonls", {
     },
   },
 })
-vim.lsp.enable("jsonls")
+vim.lsp.enable "jsonls"
 
 -- YAML
 vim.lsp.config("yamlls", {
@@ -126,25 +88,10 @@ vim.lsp.config("yamlls", {
         url = "",
       },
       schemas = require("schemastore").yaml.schemas(),
-      ignore = {
-        "**/charts/**/templates/*.yaml",
-      },
     },
   },
 })
-vim.lsp.enable("yamlls")
+vim.lsp.enable "yamlls"
 
 -- Python
-vim.lsp.config("pyright", {
-  settings = {
-    python = {
-      analysis = {
-        autoImportCompletions = true,
-        autoSearchPaths = true,
-        diagnosticMode = "openFilesOnly",
-        useLibraryCodeForTypes = true,
-      },
-    },
-  },
-})
-vim.lsp.enable("pyright")
+vim.lsp.enable "pyright"
