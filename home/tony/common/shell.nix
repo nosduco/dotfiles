@@ -120,7 +120,6 @@ in
       }
       yank
       extrakto
-      vim-tmux-navigator
       {
         plugin = fingers;
         extraConfig = "set -g @fingers-key f";
@@ -144,14 +143,24 @@ in
       bind -T copy-mode-vi Escape send-keys -X cancel
       bind -T copy-mode-vi s run-shell -b "${pkgs.tmuxPlugins.jump}/share/tmux-plugins/jump/scripts/tmux-jump.sh"
 
-      is_vim="ps -o state= -o comm= -t '#{pane_tty}' \
-          | grep -iqE '^[^TXZ ]+ +(\\S+/)?g?\\.?(view|l?n?vim?x?|fzf)(diff)?(-wrapped)?$'"
-      bind -n M-h if-shell "$is_vim" 'send-keys M-h' 'resize-pane -L 3'
-      bind -n M-j if-shell "$is_vim" 'send-keys M-j' 'resize-pane -D 3'
-      bind -n M-k if-shell "$is_vim" 'send-keys M-k' 'resize-pane -U 3'
-      bind -n M-l if-shell "$is_vim" 'send-keys M-l' 'resize-pane -R 3'
+      is_fzf="ps -o state= -o comm= -t '#{pane_tty}' | grep -qE '^[^TXZ ]+ +\\.?fzf(-wrapped)?$'"
       is_herdr="ps -o state= -o comm= -t '#{pane_tty}' | grep -qE '^[^TXZ ]+ +\\.?herdr(-wrapped)?$'"
-      bind -n C-v if-shell "$is_vim || $is_herdr" 'send-keys C-v' 'run-shell -b "${lib.getExe image-buffer-to-path} #{@ag_target} | tmux load-buffer -; tmux paste-buffer"'
+      bind -n C-h if -F "#{@pane-is-vim}" 'send-keys C-h' 'select-pane -L'
+      bind -n C-j if -F "#{@pane-is-vim}" 'send-keys C-j' { if "$is_fzf" 'send-keys C-j' 'select-pane -D' }
+      bind -n C-k if -F "#{@pane-is-vim}" 'send-keys C-k' { if "$is_fzf" 'send-keys C-k' 'select-pane -U' }
+      bind -n C-l if -F "#{@pane-is-vim}" 'send-keys C-l' 'select-pane -R'
+      bind -n 'C-\' if -F "#{@pane-is-vim}" "send-keys 'C-\\'" 'select-pane -l'
+      bind -T copy-mode-vi C-h select-pane -L
+      bind -T copy-mode-vi C-j select-pane -D
+      bind -T copy-mode-vi C-k select-pane -U
+      bind -T copy-mode-vi C-l select-pane -R
+      bind -T copy-mode-vi 'C-\' select-pane -l
+      bind C-l send-keys C-l
+      bind -n M-h if -F "#{@pane-is-vim}" 'send-keys M-h' 'resize-pane -L 3'
+      bind -n M-j if -F "#{@pane-is-vim}" 'send-keys M-j' 'resize-pane -D 3'
+      bind -n M-k if -F "#{@pane-is-vim}" 'send-keys M-k' 'resize-pane -U 3'
+      bind -n M-l if -F "#{@pane-is-vim}" 'send-keys M-l' 'resize-pane -R 3'
+      bind -n C-v if -F "#{@pane-is-vim}" 'send-keys C-v' { if "$is_herdr" 'send-keys C-v' 'run-shell -b "${lib.getExe image-buffer-to-path} #{@ag_target} | tmux load-buffer -; tmux paste-buffer"' }
     '';
   };
 }
