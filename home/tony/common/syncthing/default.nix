@@ -60,6 +60,8 @@ in
         inherit (f) id label;
         path = "${config.home.homeDirectory}/${f.dir}";
         fsWatcherDelayS = f.fsWatcherDelayS or 10;
+        # Reflinks the unchanged blocks; the default writes the whole file again on each change.
+        copyRangeMethod = "copy_file_range";
         devices = [ "tux-hub" ];
         versioning = {
           type = "trashcan";
