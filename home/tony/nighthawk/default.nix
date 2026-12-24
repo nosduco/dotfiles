@@ -12,7 +12,6 @@
   # backup
   backup.sources = [
     ".codex"
-    ".kube"
     ".local/share/fish/fish_history"
     ".local/share/keyrings"
     ".mixxx"
