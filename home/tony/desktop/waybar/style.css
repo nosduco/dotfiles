@@ -10,10 +10,6 @@
   color: @accent;
 }
 
-tooltip {
-  font-weight: normal;
-}
-
 tooltip label {
   font-weight: normal;
 }
@@ -27,51 +23,27 @@ window {
   margin: 0 5px;
 }
 
-#tray {
-  color: @overlay1;
-}
-
-#workspaces button.empty {
-  color: @text;
-}
-
 #workspaces button {
   padding: 0 5px;
 }
 
-#workspaces button.visible {
-  color: @text;
-}
-
-#workspaces button.focused {
-  border-top: 3px solid @text;
-  border-bottom: 3px solid alpha(@text, 0);
-}
-
-#workspaces button.urgent {
-  color: @red;
+#clock,
+#pulseaudio,
+#battery,
+#custom-weather,
+#custom-caffeine,
+#custom-nightlight,
+#custom-recording,
+#custom-vpn {
+  margin-top: 2px;
 }
 
 #clock {
-  margin-top: 2px;
   margin-right: 5px;
   min-width: 180px;
 }
 
-#pulseaudio {
-  margin-top: 2px;
-}
-
-#battery {
-  margin-top: 2px;
-}
-
-#custom-weather {
-  margin-top: 2px;
-}
-
 #custom-caffeine {
-  margin-top: 2px;
   margin-left: 4px;
 }
 
@@ -79,20 +51,8 @@ window {
   color: @yellow;
 }
 
-#custom-nightlight {
-  margin-top: 2px;
-}
-
-#custom-recording {
-  margin-top: 2px;
-}
-
 #custom-recording.recording {
   color: @red;
-}
-
-#custom-vpn {
-  margin-top: 2px;
 }
 
 #custom-vpn.exposed {

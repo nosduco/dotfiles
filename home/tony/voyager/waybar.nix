@@ -39,11 +39,8 @@ in
         (icon "󰁹")
       ];
       format-plugged = "${icon "󰂄"} {capacity}%";
-      interval = 60;
       states = {
         critical = 15;
-        full = 100;
-        good = 95;
         warning = 30;
       };
     };
@@ -85,6 +82,5 @@ in
       format-linked = "{ifname} (No IP) 󰈀";
       tooltip-format-wifi = "{essid} ({signalStrength}%)";
     };
-    position = "top";
   };
 }

@@ -17,8 +17,6 @@
   };
   clock = {
     actions = {
-      on-click-backward = "tz_down";
-      on-click-forward = "tz_up";
       on-click-right = "mode";
       on-scroll-down = "shift_down";
       on-scroll-up = "shift_up";
@@ -29,9 +27,7 @@
         months = "<span color='${colors.rosewater}'><b>{}</b></span>";
         today = "<span color='${colors.accent}'><b><u>{}</u></b></span>";
         weekdays = "<span color='${colors.yellow}'><b>{}</b></span>";
-        weeks = "<span color='${colors.teal}'><b>W{}</b></span>";
       };
-      mode = "month";
       mode-mon-col = 3;
       on-scroll = 1;
     };
@@ -75,31 +71,32 @@
     signal = 10;
   };
   "custom/dunst" = {
-    interval = 5;
-    on-click = "dunstctl set-paused toggle; systemctl --user kill --kill-whom=main -s SIGRTMIN+12 waybar";
-    signal = 12;
+    format = "{icon}{text}";
+    format-icons = {
+      on = icon "󰂚";
+      paused = icon "󰂛";
+      waiting = icon "󰅸";
+    };
+    on-click = "dunstctl set-paused toggle";
+    restart-interval = 5;
+    return-type = "json";
   };
   "custom/expand-icon" = {
     format = icon "󰅁";
     tooltip = false;
   };
   "custom/weather" = {
-    format = "{}";
     interval = 1800;
     return-type = "json";
   };
   "group/tray" = {
-    drawer = {
-      children-class = "tray-group-item";
-      transition-duration = 600;
-    };
+    drawer.transition-duration = 600;
     modules = [
       "custom/expand-icon"
       "tray"
     ];
     orientation = "inherit";
   };
-  gtk-layer-shell = true;
   height = 32;
   "hyprland/workspaces" = {
     format = "{icon}";
@@ -128,31 +125,18 @@
     tooltip-format = "{gwaddr} via {ifname}";
   };
   spacing = 8;
-  tray = {
-    icon-size = 16;
-    spacing = 8;
-  };
+  tray.spacing = 8;
   "wlr/taskbar" = {
     all-outputs = true;
-    format = "{icon}";
     icon-size = 24;
     icon-theme = iconTheme;
     on-click = "activate";
     on-click-middle = "close";
-    rewrite = {
-      "Firefox Web Browser" = "Firefox";
-    };
-    tooltip-format = "{title}";
   };
   pulseaudio = {
     format = "{icon}{format_source}";
     format-icons = {
       headphone = icon "󰋋";
-      speaker = [
-        (icon "󰕿")
-        (icon "󰖀")
-        (icon "󰕾")
-      ];
       default = [
         (icon "󰕿")
         (icon "󰖀")

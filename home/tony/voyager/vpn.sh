@@ -3,9 +3,12 @@
 REFRESH=(--user kill --kill-whom=main -s SIGRTMIN+11 waybar)
 
 exit_node() {
-  tailscale status --json | jq -r '
-    select(.BackendState == "Running" and .ExitNodeStatus != null)
-    | [.Peer[]? | select(.ExitNode) | "\(.HostName) (\(.Location.City // "unknown"))"][0] // "unknown"'
+  local ip
+  ip=$(tailscale status --json --peers=false | jq -r '
+    select(.BackendState == "Running") | .ExitNodeStatus.TailscaleIPs[0] // empty | split("/")[0]')
+  [ -n "$ip" ] || return 0
+  tailscale whois --json "$ip" |
+    jq -r '.Node.Hostinfo | "\(.Hostname) (\(.Location.City // "unknown"))"' || echo unknown
 }
 
 home() {

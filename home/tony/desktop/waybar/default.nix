@@ -29,8 +29,8 @@ let
   dunst-tray = pkgs.writeShellApplication {
     name = "waybar-dunst";
     runtimeInputs = with pkgs; [
-      dunst
-      gnugrep
+      jq
+      systemd
     ];
     text = builtins.readFile ./dunst-tray.sh;
   };
@@ -45,7 +45,7 @@ let
 in
 {
   # waybar
-  _module.args = { inherit flatIcon icon; };
+  _module.args = { inherit icon; };
   programs.waybar = {
     enable = true;
     systemd.enable = true;
