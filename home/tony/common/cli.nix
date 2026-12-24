@@ -35,15 +35,10 @@
   # trash
   programs.fish.shellAbbrs.rm = "trash";
 
-  # archives
-  programs.fish.shellAliases.ex = "ouch decompress";
-
   # packages
   home.packages = with pkgs; [
     age
-    bitwarden-cli
     gws
-    ouch
     sops
     trash-cli
   ];
@@ -80,6 +75,14 @@
         ];
         run = "cd ~/cloud";
         desc = "Goto tuxcloud mount";
+      }
+      {
+        on = [
+          "g"
+          "T"
+        ];
+        run = "plugin trash";
+        desc = "Go to trash bin";
       }
     ];
     flavors.catppuccin-mocha = "${inputs.yazi-flavors}/catppuccin-mocha.yazi";
@@ -131,19 +134,19 @@
       };
       filetype.rules = [
         {
-          mime = "image/*";
+          mime = "**/image/*";
           fg = colors.teal;
         }
         {
-          mime = "{audio,video}/*";
+          mime = "**/{audio,video}/*";
           fg = colors.yellow;
         }
         {
-          mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
+          mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
           fg = colors.pink;
         }
         {
-          mime = "application/{pdf,doc,rtf}";
+          mime = "**/application/{pdf,doc,rtf}";
           fg = colors.green;
         }
         {
