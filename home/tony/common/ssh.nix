@@ -14,7 +14,7 @@
         ];
       };
       "pve pve.tux" = {
-        HostName = "pve.tux.nosnet";
+        HostName = "tux-pve.nosnet";
         User = "root";
       };
       "gameserver gameserver.tux" = {
