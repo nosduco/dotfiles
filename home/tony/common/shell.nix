@@ -108,7 +108,6 @@ in
         extraConfig = ''
           set -g @tmux_power_theme '${colors.accent}'
           set -g @tmux_power_g0 '${colors.base}'
-          set -g @tmux_power_g1 '${colors.base}'
           set -g @tmux_power_g2 '${colors.mantle}'
           set -g @tmux_power_g3 '${colors.surface0}'
           set -g @tmux_power_g4 '${colors.text}'
@@ -125,10 +124,6 @@ in
       {
         plugin = fingers;
         extraConfig = "set -g @fingers-key f";
-      }
-      {
-        plugin = jump;
-        extraConfig = "set -g @jump-key 'Off'";
       }
     ];
 

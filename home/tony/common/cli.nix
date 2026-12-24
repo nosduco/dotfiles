@@ -53,10 +53,7 @@
   programs.yazi = {
     enable = true;
     shellWrapperName = "fs";
-    extraPackages = with pkgs; [
-      file
-      libnotify
-    ];
+    extraPackages = [ pkgs.libnotify ];
     plugins.piper = pkgs.yaziPlugins.piper;
     settings.plugin.prepend_previewers = [
       {
