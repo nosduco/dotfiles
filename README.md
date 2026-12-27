@@ -2,7 +2,7 @@
 
 A collection of sane dotfiles I share between my machines as a software engineer/manager/hobbyist. Declared with NixOS flakes + home-manager.
 
-![Screenshot](screenshot.png)
+![Screenshot](screenshot.webp)
 
 ## Stack
 
