@@ -180,6 +180,8 @@ in
 
   # virtualization
   virtualisation.vmVariant = {
+    boot.resumeDevice = lib.mkForce "";
+    boot.initrd.kernelModules = lib.mkForce [ ];
     sops.templates."obsidian-livesync.json".content = lib.mkForce (
       builtins.toJSON (
         livesync
