@@ -1,0 +1,24 @@
+--- a/pkg/glslang/build.zig
++++ b/pkg/glslang/build.zig
+@@ -137,7 +137,6 @@
+                 "SPIRV/Logger.cpp",
+                 "SPIRV/SpvBuilder.cpp",
+                 "SPIRV/SpvPostProcess.cpp",
+-                "SPIRV/doc.cpp",
+                 "SPIRV/disassemble.cpp",
+                 "SPIRV/CInterface/spirv_c_interface.cpp",
+             },
+@@ -161,6 +160,13 @@
+             });
+         }
+ 
++        // Optimized, this one file takes 11 GB of memory to compile.
++        try flags.append(b.allocator, "-O0");
++        lib.root_module.addCSourceFile(.{
++            .file = upstream.path("SPIRV/doc.cpp"),
++            .flags = flags.items,
++        });
++
+         lib.installHeadersDirectory(
+             upstream.path(""),
+             "",
