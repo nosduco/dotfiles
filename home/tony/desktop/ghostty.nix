@@ -1,16 +1,8 @@
-{ pkgs, ... }:
 {
   # ghostty
   home.sessionVariables.TERMINAL = "ghostty";
   programs.ghostty = {
     enable = true;
-    package = pkgs.ghostty.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [
-        ../../../config/ghostty/patches/shader-idle.patch
-        ../../../config/ghostty/patches/glslang-doc-unoptimized.patch
-      ];
-      doCheck = false;
-    });
     settings = {
       font-family = "JetBrains Mono";
       font-size = 10;

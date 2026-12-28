@@ -3,6 +3,15 @@
   # vesktop
   programs.vesktop.settings.hardwareVideoAcceleration = true;
 
+  # ghostty
+  programs.ghostty.package = pkgs.ghostty.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      ../../../config/ghostty/patches/shader-idle.patch
+      ../../../config/ghostty/patches/glslang-doc-unoptimized.patch
+    ];
+    doCheck = false;
+  });
+
   # tuxcloud
   systemd.user.services.rclone-tuxcloud.Service.Restart = lib.mkForce "always";
 
