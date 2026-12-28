@@ -1,5 +1,8 @@
 { lib, pkgs, ... }:
 {
+  # vesktop
+  programs.vesktop.settings.hardwareVideoAcceleration = true;
+
   # tuxcloud
   systemd.user.services.rclone-tuxcloud.Service.Restart = lib.mkForce "always";
 
