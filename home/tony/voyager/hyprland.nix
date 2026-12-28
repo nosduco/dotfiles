@@ -40,8 +40,8 @@ in
     listener = [
       {
         timeout = 150;
-        on-timeout = "brightnessctl -s set 10";
-        on-resume = "brightnessctl -r";
+        on-timeout = "${lib.getExe pkgs.brightnessctl} -s set 10";
+        on-resume = "${lib.getExe pkgs.brightnessctl} -r";
       }
       {
         timeout = 300;
