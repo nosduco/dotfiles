@@ -1,7 +1,14 @@
 { inputs, pkgs, ... }:
 let
+  upstream = inputs.ableton-linux.packages.${pkgs.stdenv.hostPlatform.system};
+  wine = upstream.wine-d2d1-nspa.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ../../../config/ableton/patches/keep-foreground.patch ];
+  });
   ableton-wine =
-    inputs.ableton-linux.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+    (upstream.default.override {
+      inherit wine;
+      pipeasio = upstream.pipeasio.override { inherit wine; };
+    }).overrideAttrs
       {
         postInstall = ''
           ln -s ${pkgs.glib.bin}/bin/gdbus ${pkgs.binutils}/bin/strings ${pkgs.inotify-tools}/bin/inotifywait $out/share/ableton-wine/bin
