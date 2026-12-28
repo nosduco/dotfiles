@@ -16,7 +16,7 @@ let
     text = ''
       online=$(cat /sys/class/power_supply/A*/online 2>/dev/null | head -1)
       [ -z "$online" ] && exit 0
-      if [ "$online" = 1 ]; then mode=ac profile=balanced gpu=auto; else mode=battery profile=power-saver gpu=low; fi
+      if [ "$online" = 1 ]; then mode=ac profile=balanced gpu=auto panel=0; else mode=battery profile=power-saver gpu=low panel=1; fi
 
       busctl --system call net.hadess.PowerProfiles /net/hadess/PowerProfiles \
         org.freedesktop.DBus.Properties Set ssv net.hadess.PowerProfiles ActiveProfile s "$profile" \
@@ -24,6 +24,9 @@ let
 
       for d in /sys/class/drm/card*/device; do
         [ -f "$d/power_dpm_force_performance_level" ] && echo "$gpu" > "$d/power_dpm_force_performance_level" 2>/dev/null || true
+      done
+      for f in /sys/class/drm/card*-eDP-*/amdgpu/panel_power_savings; do
+        [ -f "$f" ] && [ "$(cat "$f")" != "$panel" ] && echo "$panel" > "$f" 2>/dev/null || true
       done
       for f in /sys/class/nvme/nvme*/device/power/control; do
         [ -w "$f" ] && echo auto > "$f" 2>/dev/null || true
@@ -34,7 +37,7 @@ let
         fi
       done
 
-      logger -t voyager-power "applied $mode: PPD=$(powerprofilesctl get 2>/dev/null) GPU=$gpu"
+      logger -t voyager-power "applied $mode: PPD=$(powerprofilesctl get 2>/dev/null) GPU=$gpu panel=$(cat /sys/class/drm/card*-eDP-*/amdgpu/panel_power_savings 2>/dev/null || echo none)"
     '';
   };
   hibernate-pending = "/run/voyager-hibernate.pending";
@@ -149,10 +152,7 @@ in
   };
 
   # runtime pm
-  boot.kernelParams = [
-    "amdgpu.abmlevel=1"
-    "8250.nr_uarts=0"
-  ];
+  boot.kernelParams = [ "8250.nr_uarts=0" ];
   boot.extraModprobeConfig = "options snd_hda_intel power_save=1 power_save_controller=Y";
   systemd.tmpfiles.rules = [ "w- /sys/module/pcie_aspm/parameters/policy - - - - powersave" ];
 
