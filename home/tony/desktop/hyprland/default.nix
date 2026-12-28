@@ -60,6 +60,16 @@ let
     runtimeInputs = [ pkgs.jq ];
     text = builtins.readFile ./keybinds.sh;
   };
+  lock-screen = pkgs.writeShellApplication {
+    name = "lock-screen";
+    runtimeInputs = [
+      osConfig.programs.hyprlock.package
+      pkgs.util-linux
+    ];
+    text = ''
+      exec flock --nonblock --no-fork "$XDG_RUNTIME_DIR/lock-screen.lock" hyprlock "$@"
+    '';
+  };
 in
 {
   imports = [ ./hyprlock.nix ];
@@ -131,13 +141,13 @@ in
     enable = true;
     settings = {
       general = {
-        lock_cmd = "pidof hyprlock || hyprlock";
+        lock_cmd = lib.getExe lock-screen;
         before_sleep_cmd = "loginctl lock-session";
       };
       listener = [
         {
           timeout = 300;
-          on-timeout = "pidof hyprlock || hyprlock --grace 3";
+          on-timeout = "${lib.getExe lock-screen} --grace 3";
         }
         {
           timeout = 5;
@@ -182,6 +192,7 @@ in
     share
     record
     keybinds
+    lock-screen
     pkgs.grimblast
     pkgs.hyprpicker
   ];

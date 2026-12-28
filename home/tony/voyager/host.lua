@@ -25,7 +25,7 @@ hl.bind("switch:on:Lid Switch", function()
   if external() then
     hl.monitor({ output = m.main, disabled = true })
   else
-    hl.exec_cmd("pidof hyprlock || hyprlock")
+    hl.exec_cmd("lock-screen")
   end
 end, { locked = true })
 hl.bind("switch:off:Lid Switch", function()
