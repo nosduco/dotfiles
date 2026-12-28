@@ -1,0 +1,71 @@
+--- a/src/renderer/generic.zig
++++ b/src/renderer/generic.zig
+@@ -201,6 +201,10 @@
+         /// This is used when updating custom shader uniforms.
+         last_frame_time: ?std.Io.Timestamp = null,
+ 
++        /// Where the cursor last rested, and the frame time it left.
++        cursor_rest: [4]f32 = @splat(0),
++        cursor_rest_left: f32 = 0,
++
+         /// The font structures.
+         font_grid: *font.SharedGrid,
+         font_shaper: font.Shaper,
+@@ -1125,6 +1129,24 @@
+             };
+         };
+ 
++        /// How long custom shaders keep animating after the cursor or
++        /// focus changes, in seconds.
++        const shader_active_s: f32 = 0.4;
++
++        /// A cursor that returns to where it rested within this time was
++        /// only moved to draw elsewhere, in seconds.
++        const cursor_bounce_s: f32 = 0.1;
++
++        /// True while a cursor or focus change is recent enough for a
++        /// custom shader to still be animating it. Compares frame times,
++        /// so the last frame drawn is always past the active window.
++        fn shaderAnimating(self: *const Self) bool {
++            if (self.custom_shader_focused_changed) return true;
++            const uniforms = &self.custom_shader_uniforms;
++            const changed = @max(uniforms.cursor_change_time, uniforms.time_focus);
++            return uniforms.time - changed < shader_active_s;
++        }
++
+         /// The soonest animation wake this renderer needs, if any:
+         /// custom shader animation wants continuous draw-only wakes
+         /// at draw_interval_ms while active, and a running Kitty
+@@ -1141,7 +1163,7 @@
+                 break :shader switch (self.config.custom_shader_animation) {
+                     .false => null,
+                     .always => draw_interval_ms,
+-                    .true => if (self.focused) draw_interval_ms else null,
++                    .true => if (self.focused and self.shaderAnimating()) draw_interval_ms else null,
+                 };
+             };
+ 
+@@ -2532,11 +2554,21 @@
+                     !std.meta.eql(cursor_color, uniforms.current_cursor_color);
+ 
+                 if (cursor_changed) {
+-                    uniforms.previous_cursor = uniforms.current_cursor;
++                    if (uniforms.time - uniforms.cursor_change_time >= cursor_bounce_s) {
++                        self.cursor_rest = uniforms.current_cursor;
++                        self.cursor_rest_left = uniforms.time;
++                    }
++                    const bounced = std.meta.eql(new_cursor, self.cursor_rest) and
++                        uniforms.time - self.cursor_rest_left < cursor_bounce_s;
++
++                    uniforms.previous_cursor = if (bounced) new_cursor else uniforms.current_cursor;
+                     uniforms.previous_cursor_color = uniforms.current_cursor_color;
+                     uniforms.current_cursor = new_cursor;
+                     uniforms.current_cursor_color = cursor_color;
+-                    uniforms.cursor_change_time = uniforms.time;
++                    uniforms.cursor_change_time = if (bounced)
++                        uniforms.time - 2 * shader_active_s
++                    else
++                        uniforms.time;
+                 }
+             }
+ 

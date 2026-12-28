@@ -1,8 +1,12 @@
+{ pkgs, ... }:
 {
   # ghostty
   home.sessionVariables.TERMINAL = "ghostty";
   programs.ghostty = {
     enable = true;
+    package = pkgs.ghostty.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../../../config/ghostty/patches/shader-idle.patch ];
+    });
     settings = {
       font-family = "JetBrains Mono";
       font-size = 10;
