@@ -37,6 +37,7 @@ let
       logger -t voyager-power "applied $mode: PPD=$(powerprofilesctl get 2>/dev/null) GPU=$gpu"
     '';
   };
+  hibernate-pending = "/run/voyager-hibernate.pending";
   deferred-hibernate = pkgs.writeShellApplication {
     name = "voyager-deferred-hibernate";
     runtimeInputs = with pkgs; [
@@ -51,6 +52,7 @@ let
       rtc=/sys/class/rtc/rtc0/wakealarm
       stamp=/run/voyager-deferred-hibernate.deadline
 
+      log() { logger -t voyager-hibernate "$1"; }
       on_battery() { [ "$(cat /sys/class/power_supply/A*/online 2>/dev/null | head -1)" = 0 ]; }
       lid_open() { grep -qi open /proc/acpi/button/lid/*/state 2>/dev/null; }
       arm_rtc() {
@@ -59,6 +61,16 @@ let
         [ "$when" -lt "$((now + 30))" ] && when=$((now + 30))
         echo 0 > "$rtc" 2>/dev/null || true
         echo "$when" > "$rtc" 2>/dev/null || true
+      }
+      due() {
+        local left
+        left=$(($1 - $(date +%s)))
+        on_battery || return 1
+        if lid_open; then
+          [ "$left" -le 0 ] && [ "$left" -ge "-$slack" ]
+        else
+          [ "$left" -le "$slack" ]
+        fi
       }
 
       case "$1" in
@@ -69,25 +81,21 @@ let
           if [ "$deadline" -eq 0 ] || [ "$now" -gt "$((deadline + 120))" ]; then
             deadline=$((now + delay))
             echo "$deadline" > "$stamp"
-            logger -t voyager-hibernate "hibernating at deadline (+''${delay}s) unless lid opens or AC returns"
+            log "hibernating in ''${delay}s unless woken or on AC"
           fi
           arm_rtc "$deadline"
           ;;
         post)
           { [ "$2" = suspend ] && [ -e "$stamp" ]; } || exit 0
-          if lid_open || ! on_battery; then
-            rm -f "$stamp"
-            echo 0 > "$rtc" 2>/dev/null || true
+          if due "$(cat "$stamp")"; then
+            touch ${hibernate-pending}
+            log "deadline reached, hibernating"
+            systemctl start --no-block voyager-hibernate.service || rm -f ${hibernate-pending}
+          elif on_battery && ! lid_open; then
             exit 0
           fi
-          now=$(date +%s)
-          deadline=$(cat "$stamp" 2>/dev/null || echo 0)
-          if [ "$((deadline - now))" -le "$slack" ]; then
-            rm -f "$stamp"
-            echo 0 > "$rtc" 2>/dev/null || true
-            logger -t voyager-hibernate "deadline reached, hibernating"
-            systemd-run --on-active=3 --timer-property=AccuracySec=1s systemctl hibernate
-          fi
+          rm -f "$stamp"
+          echo 0 > "$rtc" 2>/dev/null || true
           ;;
       esac
     '';
@@ -126,6 +134,24 @@ in
   # hibernate
   environment.etc."systemd/system-sleep/voyager-deferred-hibernate".source =
     lib.getExe deferred-hibernate;
+  systemd.services.voyager-hibernate = {
+    description = "Hibernate at the suspend deadline";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStopPost = "${pkgs.coreutils}/bin/rm -f ${hibernate-pending}";
+    };
+    script = ''
+      for _ in {1..30}; do
+        systemctl hibernate && exit 0
+        sleep 1
+      done
+      exit 1
+    '';
+  };
+  systemd.services.systemd-suspend = {
+    overrideStrategy = "asDropin";
+    unitConfig.ConditionPathExists = "!${hibernate-pending}";
+  };
 
   # battery
   services.upower.enable = true;
