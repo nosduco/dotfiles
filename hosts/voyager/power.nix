@@ -65,6 +65,17 @@ let
         echo 0 > "$rtc" 2>/dev/null || true
         echo "$when" > "$rtc" 2>/dev/null || true
       }
+      release_cloud() {
+        local id conn
+        grep -q '^frozen 0' /sys/fs/cgroup/user.slice/cgroup.events 2>/dev/null || return 0
+        for id in $(findmnt -rn -t fuse.rclone -o MAJ:MIN); do
+          conn=/sys/fs/fuse/connections/''${id#*:}
+          if [ "$(cat "$conn/waiting" 2>/dev/null || echo 0)" -gt 0 ]; then
+            echo 1 > "$conn/abort"
+            log "cloud mount blocks sleep, connection aborted"
+          fi
+        done
+      }
       due() {
         local left
         left=$(($1 - $(date +%s)))
@@ -78,6 +89,7 @@ let
 
       case "$1" in
         pre)
+          release_cloud
           { [ "$2" = suspend ] && on_battery; } || exit 0
           now=$(date +%s)
           deadline=$(cat "$stamp" 2>/dev/null || echo 0)

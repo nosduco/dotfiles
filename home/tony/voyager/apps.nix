@@ -1,5 +1,8 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
+  # tuxcloud
+  systemd.user.services.rclone-tuxcloud.Service.Restart = lib.mkForce "always";
+
   # voxtype
   services.voxtype.settings.whisper.model = "${pkgs.fetchurl {
     url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin";
