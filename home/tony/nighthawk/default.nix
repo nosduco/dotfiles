@@ -2,6 +2,7 @@
   imports = [
     ../common
     ../desktop
+    ./ableton.nix
     ./apps.nix
     ./streamcontroller.nix
     ./hyprland.nix

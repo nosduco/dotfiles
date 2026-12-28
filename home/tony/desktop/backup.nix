@@ -37,7 +37,8 @@ let
     # temp
     "*.swp"
     "*.part"
-  ];
+  ]
+  ++ config.backup.ignores;
   policy = [
     "--keep-latest=10"
     "--keep-hourly=24"
@@ -99,9 +100,16 @@ let
   };
 in
 {
-  options.backup.sources = lib.mkOption {
-    type = lib.types.listOf lib.types.str;
-    description = "Home-relative directories kopia snapshots.";
+  options.backup = {
+    sources = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      description = "Home-relative directories kopia snapshots.";
+    };
+    ignores = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Extra kopia ignore patterns for this host.";
+    };
   };
 
   config = {

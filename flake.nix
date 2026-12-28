@@ -60,6 +60,9 @@
     # steam config
     steam-config-nix.url = "github:different-name/steam-config-nix";
     steam-config-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    # ableton
+    ableton-linux.url = "github:shibco/ableton-linux/1b1f596d17bb86675117f2ec315acd21b143e88c";
   };
 
   outputs =

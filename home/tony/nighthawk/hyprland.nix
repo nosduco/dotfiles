@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   # hyprland
   host.monitors = import ./monitors.nix;
@@ -9,6 +9,9 @@
       autoLoad = false;
     };
   };
+
+  # primary monitor
+  home.packages = [ pkgs.xrandr ];
 
   # night light
   services.gammastep = {
