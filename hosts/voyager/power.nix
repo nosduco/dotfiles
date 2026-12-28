@@ -56,6 +56,10 @@ let
       stamp=/run/voyager-deferred-hibernate.deadline
 
       log() { logger -t voyager-hibernate "$1"; }
+      battery() {
+        local bat=/sys/class/power_supply/BAT0
+        echo "battery $(cat $bat/capacity 2>/dev/null)%, $(($(cat $bat/energy_now 2>/dev/null || echo 0) / 1000)) mWh"
+      }
       on_battery() { [ "$(cat /sys/class/power_supply/A*/online 2>/dev/null | head -1)" = 0 ]; }
       lid_open() { grep -qi open /proc/acpi/button/lid/*/state 2>/dev/null; }
       arm_rtc() {
@@ -90,6 +94,7 @@ let
       case "$1" in
         pre)
           release_cloud
+          log "$2 start: $(battery)"
           { [ "$2" = suspend ] && on_battery; } || exit 0
           now=$(date +%s)
           deadline=$(cat "$stamp" 2>/dev/null || echo 0)
@@ -105,6 +110,7 @@ let
           arm_rtc "$deadline"
           ;;
         post)
+          log "$2 end: $(battery), hardware sleep $(($(cat /sys/power/suspend_stats/last_hw_sleep 2>/dev/null || echo 0) / 1000000))s"
           { [ "$2" = suspend ] && [ -e "$stamp" ]; } || exit 0
           if due "$(cat "$stamp")"; then
             touch ${hibernate-pending}
