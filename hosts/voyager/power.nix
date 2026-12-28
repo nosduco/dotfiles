@@ -47,7 +47,10 @@ let
       util-linux
     ];
     text = ''
-      delay=7200
+      floor=30
+      per_percent=1800
+      min=900
+      max=7200
       slack=60
       rtc=/sys/class/rtc/rtc0/wakealarm
       stamp=/run/voyager-deferred-hibernate.deadline
@@ -69,7 +72,7 @@ let
         if lid_open; then
           [ "$left" -le 0 ] && [ "$left" -ge "-$slack" ]
         else
-          [ "$left" -le "$slack" ]
+          [ "$left" -le "$slack" ] || [ "$(cat /sys/class/power_supply/BAT0/capacity)" -le "$floor" ]
         fi
       }
 
@@ -79,6 +82,10 @@ let
           now=$(date +%s)
           deadline=$(cat "$stamp" 2>/dev/null || echo 0)
           if [ "$deadline" -eq 0 ] || [ "$now" -gt "$((deadline + 120))" ]; then
+            capacity=$(cat /sys/class/power_supply/BAT0/capacity)
+            delay=$(((capacity - floor) * per_percent))
+            [ "$delay" -lt "$min" ] && delay=$min
+            [ "$delay" -gt "$max" ] && delay=$max
             deadline=$((now + delay))
             echo "$deadline" > "$stamp"
             log "hibernating in ''${delay}s unless woken or on AC"
@@ -89,7 +96,7 @@ let
           { [ "$2" = suspend ] && [ -e "$stamp" ]; } || exit 0
           if due "$(cat "$stamp")"; then
             touch ${hibernate-pending}
-            log "deadline reached, hibernating"
+            log "deadline or battery floor reached, hibernating"
             systemctl start --no-block voyager-hibernate.service || rm -f ${hibernate-pending}
           elif on_battery && ! lid_open; then
             exit 0
