@@ -26,6 +26,9 @@ in
     "default.clock.max-quantum" = 1024;
   };
 
+  # realtime
+  users.users.tony.extraGroups = [ "pipewire" ];
+
   # devices
   services.pipewire.wireplumber.extraConfig."50-device-renames"."monitor.alsa.rules" = [
     (disable "~alsa_output.pci-0000_01_00.1.*")
