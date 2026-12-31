@@ -238,7 +238,7 @@ in
   # apps
   home.packages = [
     claude-desktop
-    inputs.helium.packages.${system}.helium-widevine
+    inputs.helium.packages.${system}.helium
   ]
   ++ (with pkgs; [
     bluetui
